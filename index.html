@@ -150,6 +150,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .iems h3{font-size:16px}.iems p{margin:0;flex:1}
 .iems .btn{align-self:flex-start;font-size:13px}
 .tipj{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(20px,3vw,36px)}
+.tiers{display:flex;gap:10px;flex-wrap:wrap}
+.tier{display:flex;flex-direction:column;gap:4px;min-width:150px;padding:14px 16px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tier b{font-family:"Silkscreen",monospace;font-weight:400;font-size:26px;color:var(--hot);text-shadow:var(--glow)}
+.tier span{font-size:18px;color:var(--mute)}
+.tier:hover,.tier:focus-visible{background:rgba(127,120,240,.15)}
 @media (max-width:860px){
  .split{grid-template-columns:minmax(0,1fr)}
  .hero,.specs,.dl,.buy{grid-template-columns:minmax(0,1fr)}
@@ -345,7 +350,8 @@ Phosphor     9ad039f80cf82bd0b1cc0b10dce51323c775e0e8c8e79f616ba3c7dba88b192e</p
     <h2>Keep the screen glowing</h2>
     <p style="margin-top:14px">Phosphor is free and stays free. If it made your Nano more fun, a small tip pays for testing hardware and new profiles.</p>
    </div>
-   <div class="cta"><a class="btn solid" id="tipbtn" href="https://ko-fi.com/">Leave a tip</a></div>
+   <div class="tiers" id="tiers"></div>
+   <div class="cta"><a class="btn solid" id="tipbtn" href="https://ko-fi.com/comparc">Tip on Ko-fi</a></div>
   </div>
  </div>
 </section>
@@ -411,7 +417,7 @@ const LINKS={
  amazon:"https://www.amazon.com/dp/B0H2P7JFX1",
  aliexpress:"https://www.aliexpress.com/w/wholesale-snowsky-echo-nano.html",
  download:"patch/phosphor-3.0.0-nine.patch",
- tip:"https://ko-fi.com/",
+ tip:"https://ko-fi.com/comparc",
  chu2:"https://www.aliexpress.com/w/wholesale-moondrop-chu-ii.html",
  chu3:"https://www.aliexpress.com/w/wholesale-moondrop-chu-iii.html",
  zero2:"https://www.aliexpress.com/w/wholesale-7hz-salnotes-zero-2.html",
@@ -419,6 +425,8 @@ const LINKS={
  zerored:"https://www.aliexpress.com/w/wholesale-truthear-zero-red.html"
 };
 document.getElementById("tipbtn").href=LINKS.tip;
+const TIERS=[['$3','Buy the dev a coffee'],['$5','Fund a new profile'],['$10','Help buy test hardware']];
+document.getElementById("tiers").innerHTML=TIERS.map(t=>`<a class="tier" href="${LINKS.tip}"><b>${t[0]}</b><span>${t[1]}</span></a>`).join("");
 const IEM=[
  ['chu2','Moondrop Chu II','$20','The classic first IEM. A safe, pleasant tuning that suits most genres.'],
  ['chu3','Moondrop Chu III','$25','The newer Chu. Mild V shape with healthy bass, bright treble and clear mids.'],
