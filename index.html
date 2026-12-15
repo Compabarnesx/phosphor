@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phosphor CFW</title>
+<meta name="claude:search" content="A website for Phosphor, an unofficial custom firmware for the FiiO Snowsky Echo Nano MP3 player that adds nine animated interface profiles. Visitors preview each profile on a simulated OLED screen, read about listening shortcuts and cover art, browse budget earphone picks, leave a tip, build the firmware in the browser by patching the official image, and find where to buy the player. Styled like a glowing violet CRT terminal dossier with pixel fonts and scanlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060c;--panel:#0d0b17;--line:#7f78f0;--dim:#4a4590;--ink:#d8d4ff;--hot:#f4f2ff;--mute:#9d97e0;--glow:0 0 6px rgba(150,140,255,.75),0 0 18px rgba(120,110,255,.35)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.35 "VT323",ui-monospace,monospace;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+a{color:var(--hot)}
+h1,h2,h3,.px{font-family:"Silkscreen","VT323",monospace;font-weight:400;color:var(--hot);text-shadow:var(--glow);margin:0;line-height:1.05}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:18px}
+p{margin:0 0 .6em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,6vw,80px)}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(7,6,12,.92);border-bottom:1px solid var(--dim)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.logo{font-family:"Silkscreen",monospace;color:var(--hot);text-shadow:var(--glow);text-decoration:none;font-size:20px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:22px;border:2px solid var(--line);border-radius:3px;display:inline-block;box-shadow:var(--glow)}
+.links{display:flex;gap:18px;overflow-x:auto}
+.links a{text-decoration:none;color:var(--mute);flex:none;padding:10px 0}
+.links a:hover,.links a:focus-visible{color:var(--hot)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--line);color:var(--hot);background:transparent;text-decoration:none;font:inherit;font-family:"Silkscreen",monospace;font-size:15px;cursor:pointer;box-shadow:inset 0 0 12px rgba(127,120,240,.25),0 0 10px rgba(127,120,240,.25);text-shadow:var(--glow)}
+.btn:hover,.btn:focus-visible{background:var(--line);color:var(--bg);text-shadow:none;outline:none}
+.btn.solid{background:var(--ink);color:var(--bg);text-shadow:none}
+.btn.solid:hover{background:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+/* dossier frame */
+.frame{position:relative;border:1px solid var(--line);background:var(--panel);box-shadow:0 0 0 1px rgba(127,120,240,.08),0 0 30px rgba(110,100,255,.12)}
+.frame::before,.frame::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--hot);box-shadow:var(--glow);top:-4px;left:-4px}
+.frame::after{left:auto;right:-4px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);gap:12px}
+.bar .px{font-size:clamp(16px,2.4vw,24px)}
+.batt{width:38px;height:18px;border:2px solid var(--hot);position:relative;box-shadow:var(--glow);flex:none}
+.batt::before{content:"";position:absolute;inset:2px 8px 2px 2px;background:var(--hot)}
+.batt::after{content:"";position:absolute;right:-6px;top:4px;width:4px;height:6px;background:var(--hot)}
+.dots{display:flex;gap:6px}.dots b{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0}
+.hero>div{border-right:1px solid var(--line)}
+.hero>div:last-child{border-right:0}
+.cell{padding:18px}
+.screen{position:relative;border:1px solid var(--dim);background:#0a0914;aspect-ratio:1/1;overflow:hidden}
+.screen svg{width:100%;height:100%;display:block}
+.screen .dots{position:absolute;top:10px;right:10px}
+.intro{display:flex;flex-direction:column;gap:18px;justify-content:center;padding:clamp(18px,3vw,40px)}
+.intro p{color:var(--ink);font-size:23px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.tiny{font-size:17px;color:var(--mute)}
+/* rows */
+.rows{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);border-top:1px solid var(--line)}
+.fp{border-right:1px solid var(--line);display:grid;place-items:center;padding:20px;position:relative}
+.fp .brk{position:absolute;inset:16px;border:2px solid var(--ink);clip-path:polygon(0 0,18% 0,18% 2px,82% 2px,82% 0,100% 0,100% 18%,calc(100% - 2px) 18%,calc(100% - 2px) 82%,100% 82%,100% 100%,82% 100%,82% calc(100% - 2px),18% calc(100% - 2px),18% 100%,0 100%,0 82%,2px 82%,2px 18%,0 18%)}
+.kv{display:flex;flex-direction:column}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:8px 18px;border-bottom:1px solid var(--dim);font-family:"Silkscreen",monospace;font-size:clamp(13px,1.7vw,17px);flex-wrap:wrap}
+.kv div:last-child{border-bottom:0}
+.kv span:first-child{color:var(--mute)}
+.kv span:last-child{color:var(--hot);text-shadow:var(--glow)}
+.wave{border-top:1px solid var(--line);padding:14px 18px}
+.wave svg{width:100%;height:110px;display:block}
+/* features */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));border:1px solid var(--line);background:var(--panel)}
+.grid article{padding:22px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);display:flex;flex-direction:column;gap:10px}
+.grid article svg{width:44px;height:44px;stroke:var(--hot);fill:none;stroke-width:2;filter:drop-shadow(0 0 4px rgba(150,140,255,.7))}
+.grid article p{margin:0;color:var(--ink)}
+/* specs */
+.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.big div{padding:18px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim)}
+.big div:nth-child(2n){border-right:0}
+.big b{display:block;font-family:"Silkscreen",monospace;font-weight:400;font-size:clamp(26px,4vw,40px);color:var(--hot);text-shadow:var(--glow);line-height:1.1}
+.big span{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:20px}
+td{padding:9px 14px;border-bottom:1px solid var(--dim);vertical-align:top}
+td:first-child{color:var(--mute);width:38%}
+/* install */
+.steps{display:grid;gap:0;border:1px solid var(--line);background:var(--panel)}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);border-bottom:1px solid var(--dim)}
+.step:last-child{border-bottom:0}
+.step .n{display:grid;place-items:center;border-right:1px solid var(--dim);font-family:"Silkscreen",monospace;font-size:24px;color:var(--hot);text-shadow:var(--glow)}
+.step .t{padding:16px 20px}
+.step .t p{margin:6px 0 0}
+.warn{margin-top:22px;border:1px dashed var(--ink);padding:16px 20px;color:var(--hot)}
+pre{background:#05040a;border:1px solid var(--dim);padding:12px 14px;margin:10px 0 0;font:19px/1.3 "VT323",monospace;color:var(--hot);overflow-x:auto}
+/* download */
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dl>div{padding:clamp(18px,3vw,32px)}
+.dl>div:first-child{border-right:1px solid var(--line)}
+.pl{padding-left:1.3em;margin:16px 0 0}.pl li{margin-bottom:12px}.pl label{display:block;margin-bottom:6px}
+input[type=file]{font:inherit;font-size:16px;color:var(--ink);max-width:100%;border:1px dashed var(--line);padding:10px;width:100%;background:#05040a}
+input[type=file]::file-selector-button{font-family:"Silkscreen",monospace;font-size:13px;background:var(--ink);color:var(--bg);border:0;padding:10px 14px;margin-right:12px;cursor:pointer}
+#pst{white-space:pre-wrap;overflow-wrap:anywhere}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:8px 0;border-bottom:1px solid var(--dim)}
+.log li b{font-family:"Silkscreen",monospace;font-weight:400;color:var(--hot);font-size:15px;margin-right:10px}
+/* buy */
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+.buy .art{border-right:1px solid var(--line);padding:20px}
+.buy .art svg{width:100%;height:auto;max-height:340px;display:block}
+.buy .txt{padding:clamp(18px,3vw,40px);display:flex;flex-direction:column;gap:16px}
+.swatch{display:flex;gap:8px;flex-wrap:wrap}
+.swatch span{padding:4px 10px;border:1px solid var(--dim);font-size:18px;color:var(--mute)}
+/* faq */
+details{border-bottom:1px solid var(--dim)}
+details:first-child{border-top:1px solid var(--dim)}
+summary{cursor:pointer;padding:16px 4px;font-family:"Silkscreen",monospace;font-size:clamp(14px,1.8vw,17px);color:var(--hot);list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::after{content:"+";font-size:22px}
+details[open] summary::after{content:"-"}
+details p{padding:0 4px 16px;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--mute);font-size:18px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.blink{animation:b 1.1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+
+.oled{background:#07060c;border:1px solid var(--line);padding:clamp(8px,1.6vw,16px);box-shadow:0 0 24px rgba(127,120,240,.35),inset 0 0 18px rgba(0,0,0,.9)}
+.oled img{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:4/1}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tabs button,.modes button{font:inherit;font-family:"Silkscreen",monospace;font-size:13px;min-height:44px;padding:0 12px;background:transparent;color:var(--mute);border:1px solid var(--dim);cursor:pointer}
+.tabs button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modes{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.cap{margin:12px 0 0;color:var(--ink);min-height:3em}
+.cap b{font-family:"Silkscreen",monospace;font-weight:400;color:var(--hot);margin-right:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border:1px solid var(--line);background:var(--panel)}
+.pgrid article{padding:18px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);display:flex;flex-direction:column;gap:10px}
+.pgrid img{width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--dim);display:block}
+.pgrid h3 span{color:var(--mute);font-size:13px;margin-left:10px}
+.pgrid p{margin:0}
+.new{font-family:"Silkscreen",monospace;font-style:normal;font-size:12px;border:1px solid var(--hot);color:var(--hot);padding:1px 6px;margin-left:8px;vertical-align:middle}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.shots{display:grid;gap:14px}
+.shots figure{margin:0}
+.shots figcaption{color:var(--mute);font-size:18px;margin-top:4px}
+#sum{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.iems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border:1px solid var(--line);background:var(--panel)}
+.iems article{padding:20px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);display:flex;flex-direction:column;gap:10px}
+.iems b{font-family:"Silkscreen",monospace;font-weight:400;font-size:28px;color:var(--hot);text-shadow:var(--glow)}
+.iems h3{font-size:16px}.iems p{margin:0;flex:1}
+.iems .btn{align-self:flex-start;font-size:13px}
+.tipj{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(20px,3vw,36px)}
+@media (max-width:860px){
+ .split{grid-template-columns:minmax(0,1fr)}
+ .hero,.specs,.dl,.buy{grid-template-columns:minmax(0,1fr)}
+ .hero>div{border-right:0;border-bottom:1px solid var(--line)}
+ .dl>div:first-child,.buy .art{border-right:0;border-bottom:1px solid var(--line)}
+ .rows{grid-template-columns:minmax(0,1fr)}
+ .fp{border-right:0;border-bottom:1px solid var(--line);min-height:180px}
+}
+@media (max-width:560px){.links{display:none}.step{grid-template-columns:52px minmax(0,1fr)}body{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}html{scroll-behavior:auto}#wv{display:none}}
+</style>
+</head>
+<body>
+
+
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top"><i></i>PHOSPHOR</a>
+  <div class="links">
+   <a href="#profiles">Profiles</a><a href="#controls">Shortcuts</a><a href="#covers">Cover art</a><a href="#install">Install</a><a href="#download">Download</a><a href="#buy">Get one</a><a href="#iems">Earphones</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="btn" href="#download">Get it free</a>
+ </div>
+</nav>
+
+<main id="top">
+<section class="band">
+ <div class="wrap">
+  <div class="frame">
+   <div class="bar"><span class="px">SUBJECT A-03 // PHOSPHOR</span><span class="batt" aria-hidden="true"></span></div>
+   <div class="hero">
+    <div class="cell">
+     <div class="oled"><img id="scr" src="img/iris-motion.gif" width="512" height="128" alt="Iris profile Home screen on the Echo Nano OLED"></div>
+     <div class="modes" role="group" aria-label="Screen">
+      <button type="button" id="m-home" data-m="home" aria-pressed="true">Home</button>
+      <button type="button" id="m-np" data-m="np" aria-pressed="false">Now playing</button>
+      <button type="button" id="m-pick" data-m="pick" aria-pressed="false">Profile picker</button>
+     </div>
+     <div class="tabs" id="tabs" role="group" aria-label="UI profile"></div>
+     <p class="cap" id="cap"></p>
+    </div>
+    <div class="intro">
+     <h1>Nine new faces for the Echo Nano<span class="blink">_</span></h1>
+     <p>Phosphor is a custom firmware for the Snowsky Echo Nano on firmware 3.0.0. It swaps the stock menus for nine animated interfaces, adds listening shortcuts, and puts your own cover art on the tiny OLED.</p>
+     <div class="cta"><a class="btn solid" href="#download">Get it free</a><a class="btn" href="#install">How to install</a></div>
+     <p class="tiny">Free forever, no account needed. A fan project, not made by or affiliated with FiiO or Snowsky.</p>
+    </div>
+   </div>
+   <div class="rows">
+    <div class="fp" aria-hidden="true">
+     <span class="brk"></span>
+     <svg viewBox="0 0 100 130" width="110" height="140" fill="none" stroke="#d8d4ff" stroke-width="1.6" style="filter:drop-shadow(0 0 4px rgba(150,140,255,.8))">
+      <ellipse cx="50" cy="65" rx="40" ry="55"/><ellipse cx="50" cy="65" rx="33" ry="47"/><ellipse cx="50" cy="65" rx="26" ry="39"/><ellipse cx="50" cy="65" rx="19" ry="31"/><ellipse cx="50" cy="65" rx="12" ry="22"/><ellipse cx="50" cy="65" rx="5" ry="12"/>
+     </svg>
+    </div>
+    <div>
+     <div class="kv">
+      <div><span>Device</span><span>Snowsky Echo Nano</span></div>
+      <div><span>Base firmware</span><span>3.0.0</span></div>
+      <div><span>UI profiles</span><span>9</span></div>
+      <div><span>Cover slots</span><span>120</span></div>
+      <div><span>Status</span><span>Runs on hardware</span></div>
+      <div><span>Price</span><span>Free</span></div>
+     </div>
+     <div class="wave"><svg id="wv" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="profiles">
+ <div class="wrap">
+  <div class="head"><h2>Nine interfaces, one wheel</h2><p>Switch in Music Settings, then UI profile. Your choice is saved to the card.</p></div>
+  <div class="pgrid" id="pgrid"></div>
+ </div>
+</section>
+
+<section class="band" id="controls">
+ <div class="wrap">
+  <div class="head"><h2>Shortcuts while you listen</h2><p>Hold OK on Now Playing for Quick Controls. Hold Back to jump Home with the song still playing.</p></div>
+  <div class="frame"><table><tbody id="qc"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="covers">
+ <div class="wrap split">
+  <div>
+   <h2>Your art on a 32 × 32 screen</h2>
+   <p style="margin-top:16px">Pick a cover for any track or album right on the player. A helper script on your PC fits and dithers any photo into a 32 × 32 one-bit image, ready to drop into the NANOART folder on your card.</p>
+   <p>The card holds 120 covers and bookmarks in total. Track choices beat album choices, and every profile keeps the full cover visible.</p>
+   <p>Daytrip and Abyss also restyle the settings menus: numbered tickets on the train line, a swimming fish and depth gauge under the sea.</p>
+  </div>
+  <div class="shots">
+   <figure><div class="oled"><img src="img/daytrip-settings.gif" width="512" height="128" alt="Daytrip settings menu with numbered tickets" loading="lazy"></div><figcaption>Daytrip settings</figcaption></figure>
+   <figure><div class="oled"><img src="img/abyss-settings.gif" width="512" height="128" alt="Abyss settings menu with a swimming fish cursor" loading="lazy"></div><figcaption>Abyss settings</figcaption></figure>
+   <figure><div class="oled"><img src="img/foundry-np.png" width="512" height="128" alt="Now Playing screen with a mountain cover image" loading="lazy"></div><figcaption>A custom album cover in Foundry</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="specs">
+ <div class="wrap">
+  <div class="head"><h2>The hardware it runs on</h2><p>Stock Echo Nano specs, from FiiO.</p></div>
+  <div class="specs">
+   <div class="big">
+    <div><b>33.5g</b><span>Weight</span></div>
+    <div><b>7h</b><span>Playback per charge</span></div>
+    <div><b>192k</b><span>24-bit PCM, plus DSD256</span></div>
+    <div><b>$49.99</b><span>Launch price, US</span></div>
+   </div>
+   <div class="frame">
+    <table><tbody id="spec"></tbody></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="install">
+ <div class="wrap">
+  <div class="head"><h2>Install in four steps</h2><p>Uses FiiO's own internal-storage update method for 3.0.0.</p></div>
+  <div class="steps" id="steps"></div>
+  <div class="warn">Installing a custom build can leave the player unable to boot. Keep the stock image so you can go back, and never cut power during an update. You install this at your own risk.</div>
+ </div>
+</section>
+
+<section class="band" id="download">
+ <div class="wrap">
+  <div class="frame">
+   <div class="bar"><span class="px">PATCH // NANOV300.IMG</span><span class="dots" aria-hidden="true"><b></b><b></b><b></b></span></div>
+   <div class="dl">
+    <div>
+     <h2>Build your firmware, free</h2>
+     <p style="margin-top:14px">Phosphor ships as a patch, not a full firmware file. You bring FiiO's official 3.0.0 image and this page turns it into Phosphor, right in your browser. Nothing is uploaded.</p>
+     <ol class="pl">
+      <li>Download the official Echo Nano 3.0.0 firmware from <a href="https://www.fiio.com/newsinfo/1154991.html">FiiO's update page</a> and unzip it.</li>
+      <li><label for="stock">Choose its NANOV300.IMG file:</label><input type="file" id="stock" accept=".img,.IMG"></li>
+      <li>Save the patched NANOV300.IMG and follow the install steps above.</li>
+     </ol>
+     <pre id="pst">Waiting for the stock image.</pre>
+     <div class="cta" style="margin-top:16px"><a class="btn solid" id="save" href="#download" aria-disabled="true">Save NANOV300.IMG</a><a class="btn" id="dlbtn" href="patch/phosphor-3.0.0-nine.patch" download>Patch file only</a></div>
+     <p class="tiny" style="margin-top:12px">Prefer the command line? Run <code>python apply_patch.py NANOV300.IMG phosphor-3.0.0-nine.patch</code> with the patch file.</p>
+    </div>
+    <div>
+     <h3>Checksums</h3>
+     <pre id="sum">Stock 3.0.0  5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780
+Phosphor     9ad039f80cf82bd0b1cc0b10dce51323c775e0e8c8e79f616ba3c7dba88b192e</pre>
+     <button class="btn" id="cp" type="button" style="margin-top:12px">Copy checksums</button>
+     <h3 style="margin-top:28px">Changelog</h3>
+     <ul class="log" id="log" style="margin-top:12px"></ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="buy">
+ <div class="wrap">
+  <div class="frame buy">
+   <div class="art">
+    <svg viewBox="0 0 520 420" role="img" aria-label="Three Echo Nano players standing on steps, with the long OLED screen and top scroll wheel">
+     <rect x="20" y="340" width="160" height="80" fill="#14122a"/><rect x="180" y="300" width="160" height="120" fill="#1c1937"/><rect x="340" y="360" width="160" height="60" fill="#14122a"/>
+     <path d="M20 340h160M180 300h160M340 360h160" stroke="#7f78f0" stroke-width="1.5"/>
+     <use href="#nano" x="40" y="70" width="120" height="290" style="color:#6c64c9"/>
+     <use href="#nano" x="200" y="10" width="120" height="310" style="color:#b8b2ff"/>
+     <use href="#nano" x="360" y="100" width="120" height="280" style="color:#e9e6ff"/>
+    </svg>
+   </div>
+   <div class="txt">
+    <h2>Need an Echo Nano?</h2>
+    <p>Phosphor needs the player itself. It comes in seven colours and launched at $49.99 in the US.</p>
+    <div class="swatch"><span>Black</span><span>White</span><span>Pink</span><span>Sky blue</span><span>Green</span><span>Purple</span><span>Titanium</span></div>
+    <div class="cta"><a class="btn solid" id="amz" href="https://www.amazon.com/dp/B0H2P7JFX1">Buy on Amazon</a><a class="btn" id="ali" href="https://www.aliexpress.com/w/wholesale-snowsky-echo-nano.html">Check AliExpress</a></div>
+    <p class="tiny">These are affiliate links. If you buy through them we may earn a small commission at no extra cost to you.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="iems">
+ <div class="wrap">
+  <div class="head"><h2>Earphones worth plugging in</h2><p>Five well-reviewed IEMs that cost less than the Nano. All are easy to drive from its headphone jack.</p></div>
+  <div class="iems" id="iemlist"></div>
+  <p class="tiny" style="margin-top:12px">Prices are typical US prices as of December 2026. Links may be affiliate links.</p>
+ </div>
+</section>
+
+<section class="band" id="tip">
+ <div class="wrap">
+  <div class="frame tipj">
+   <div>
+    <h2>Keep the screen glowing</h2>
+    <p style="margin-top:14px">Phosphor is free and stays free. If it made your Nano more fun, a small tip pays for testing hardware and new profiles.</p>
+   </div>
+   <div class="cta"><a class="btn solid" id="tipbtn" href="https://ko-fi.com/">Leave a tip</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <div class="head"><h2>Questions</h2></div>
+  <div id="qa"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Phosphor is a fan project. FiiO, Snowsky and Echo Nano are trademarks of their owners.</span>
+  <span><a href="#top">Back to top</a></span>
+ </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="dither" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" result="n"/>
+   <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+   <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1.15" k3="-.45" k4="0" result="m"/>
+   <feComponentTransfer in="m"><feFuncR type="discrete" tableValues="0 .62 .86 1"/><feFuncG type="discrete" tableValues="0 .58 .83 .96"/><feFuncB type="discrete" tableValues="0 .95 1 1"/><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+  </filter>
+  <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#2b2758"/><stop offset=".45" stop-color="#b8b2ff"/><stop offset="1" stop-color="#3a3478"/></linearGradient>
+  <pattern id="knurl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#f4f2ff"/><rect y="2" width="4" height="2" fill="#5a54a8"/></pattern>
+  <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+  <linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#4d478f"/><stop offset=".4" stop-color="#f4f2ff"/><stop offset="1" stop-color="#3a3478"/></linearGradient>
+  <symbol id="nano" viewBox="0 0 160 540">
+   <ellipse cx="80" cy="528" rx="66" ry="9" fill="#000" opacity=".55"/>
+   <path d="M114 74 L136 86 V512 L114 522 Z" fill="currentColor"/><path d="M114 74 L136 86 V512 L114 522 Z" fill="#000" opacity=".45"/>
+   <path d="M22 80 L40 56 H96 L114 80 V522 H22 Z" fill="currentColor"/>
+   <path d="M22 80 L40 56 H96 L114 80 V522 H22 Z" fill="url(#shade)"/>
+   <path d="M30 58 Q30 18 56 16 H80 Q106 18 106 58 Z" fill="currentColor"/>
+   <path d="M30 58 Q30 18 56 16 H80 Q106 18 106 58 Z" fill="url(#shade)"/>
+   <path d="M38 58 Q38 28 58 26 H78 Q98 28 98 58 Z" fill="#0d0b17"/>
+   <rect x="42" y="34" width="52" height="20" fill="url(#cyl)"/>
+   <path d="M46 36v16M52 36v16M58 36v16M64 36v16M70 36v16M76 36v16M82 36v16M88 36v16" stroke="#14122a" stroke-width="1.4" opacity=".55"/>
+   <ellipse cx="68" cy="34" rx="26" ry="5" fill="#f4f2ff"/>
+   <ellipse cx="68" cy="34" rx="13" ry="2.5" fill="#b8b2ff"/>
+   <rect x="40" y="96" width="34" height="190" rx="3" fill="#05040a" stroke="#14122a" stroke-width="2"/>
+   <g transform="translate(66 104) rotate(90)" font-family="Silkscreen,monospace" fill="#e6e3ff">
+    <text x="0" y="0" font-size="10">PHOSPHOR</text>
+    <text x="0" y="13" font-size="8">NOW PLAYING</text>
+    <rect x="0" y="18" width="120" height="3" fill="#e6e3ff" opacity=".9"/>
+   </g>
+   <circle cx="125" cy="104" r="5" fill="currentColor" stroke="#f4f2ff" stroke-width="1.2"/>
+   <rect x="120" y="128" width="10" height="72" rx="5" fill="currentColor" stroke="#f4f2ff" stroke-width="1.2"/>
+   <path d="M60 438 v28 M46 452 h28 M52 444 l16 16 M68 444 l-16 16" stroke="#14122a" stroke-width="2.2" opacity=".6"/>
+   <text x="68" y="500" text-anchor="middle" font-family="Silkscreen,monospace" font-size="9" fill="#14122a" opacity=".6">ECHO NANO</text>
+   <path d="M22 80 L40 56 H96 L114 80" fill="none" stroke="#f4f2ff" stroke-width="1.5" opacity=".7"/>
+  </symbol>
+ </defs>
+</svg>
+
+<script>
+{
+/* Affiliate links: paste your tagged links here */
+const LINKS={
+ amazon:"https://www.amazon.com/dp/B0H2P7JFX1",
+ aliexpress:"https://www.aliexpress.com/w/wholesale-snowsky-echo-nano.html",
+ download:"patch/phosphor-3.0.0-nine.patch",
+ tip:"https://ko-fi.com/",
+ chu2:"https://www.aliexpress.com/w/wholesale-moondrop-chu-ii.html",
+ chu3:"https://www.aliexpress.com/w/wholesale-moondrop-chu-iii.html",
+ zero2:"https://www.aliexpress.com/w/wholesale-7hz-salnotes-zero-2.html",
+ gravity:"https://www.aliexpress.com/w/wholesale-moondrop-gravity-position.html",
+ zerored:"https://www.aliexpress.com/w/wholesale-truthear-zero-red.html"
+};
+document.getElementById("tipbtn").href=LINKS.tip;
+const IEM=[
+ ['chu2','Moondrop Chu II','$20','The classic first IEM. A safe, pleasant tuning that suits most genres.'],
+ ['chu3','Moondrop Chu III','$25','The newer Chu. Mild V shape with healthy bass, bright treble and clear mids.'],
+ ['zero2','7Hz Salnotes Zero:2','$25','Neutral and detailed, with good imaging straight from a small player.'],
+ ['gravity','Moondrop Gravity Position','$35','A milder V shape with more forward upper mids. Good for vocals.'],
+ ['zerored','Truthear Zero:Red','$50','Neutral with extra sub-bass, plus an adapter for even more bass.']
+];
+document.getElementById("iemlist").innerHTML=IEM.map(i=>`<article><b>${i[2]}</b><h3>${i[1]}</h3><p>${i[3]}</p><a class="btn" href="${LINKS[i[0]]}">See price</a></article>`).join("");
+document.getElementById("amz").href=LINKS.amazon;document.getElementById("ali").href=LINKS.aliexpress;document.getElementById("dlbtn").href=LINKS.download;
+const P=[
+ ['spool','Spool','Tape reels','A cassette and moving tape head on Home. Now Playing puts the cover or cassette on the left.',0],
+ ['index','Index','Numbered tabs','Five numbered Home tabs and a reversed title band. The footer counts down the time left.',0],
+ ['desk','Desk','Classic windows','A striped title bar, small desktop icons and a bright window, with a status bar along the bottom.',0],
+ ['prompt','Prompt','Command line','A dark screen with a directory path, menu position and blinking block cursor.',0],
+ ['pop','Pop','Bubbles','A rounded label and sliding bubbles. The little face hops as you browse and bounces on Now Playing.',1],
+ ['foundry','Foundry','Boiler room','A numbered trolley rides a steel catwalk as you turn the wheel, and the valve keeps spinning.',1],
+ ['iris','Iris','Retina scan','Each Home item gets a subject number. A close-up eye follows the wheel while a waveform scrolls below.',1],
+ ['daytrip','Daytrip','Scenic rail','A steam train crosses the mountains. Turn the wheel to bring more coaches into view.',1,'new'],
+ ['abyss','Abyss','Deep sea','A jellyfish drifts under a rippling surface. Turn the wheel to guide a fish between five markers.',1,'new']
+];
+const scr=document.getElementById('scr'),cap=document.getElementById('cap'),tabs=document.getElementById('tabs');
+let cur='iris',mode='home';
+const src=p=>mode==='home'&&p[4]?`img/${p[0]}-motion.gif`:mode==='np'&&p[4]?`img/${p[0]}-motion-playing.gif`:`img/${p[0]}-${mode}.png`;
+const show=()=>{
+ const p=P.find(x=>x[0]===cur);
+ scr.src=src(p);
+ scr.alt=`${p[1]} profile, ${mode==='np'?'Now Playing':mode==='pick'?'profile picker':'Home'} screen`;
+ cap.innerHTML=`<b>${p[1]}</b> ${p[3]}`;
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur));
+ document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+};
+tabs.innerHTML=P.map(p=>`<button type="button" id="t-${p[0]}" data-p="${p[0]}" aria-pressed="false">${p[1]}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.p;show()}});
+document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}});
+show();
+
+document.getElementById('pgrid').innerHTML=P.map((p,i)=>`<article><img src="img/${p[0]}-home.png" width="512" height="128" alt="${p[1]} Home screen" loading="lazy"><h3>${p[1]}<span>${i+1}/9 ${p[2]}</span>${p[5]?'<em class="new">New</em>':''}</h3><p>${p[3]}</p></article>`).join('');
+
+const qc=[
+ ['Replay 15 sec','Rewinds 15 seconds and keeps playing.'],
+ ['Pocket Guard','Blocks accidental skips, pause and navigation, even while the screen sleeps. Hold OK to unlock.'],
+ ['Save bookmark','Saves your place in this track to the card.'],
+ ['Go to bookmark','Jumps back to the saved spot in the same track.'],
+ ['Clear bookmark','Frees the slot and keeps the track’s cover.'],
+ ['Main menu','Goes straight Home and leaves the song playing.']
+];
+document.getElementById('qc').innerHTML=qc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const spec=[
+ ['Screen','0.91 inch OLED'],['DAC','Cirrus Logic CS43131'],['Storage','microSD, up to 256GB'],
+ ['Formats','DSD, WAV, FLAC, APE, MP3, M4A, OGG, WMA'],['Battery','360mAh, about 2.5h to charge'],
+ ['Size','84 × 23 × 14mm'],['Controls','Metal scroll wheel and buttons']
+];
+document.getElementById('spec').innerHTML=spec.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const steps=[
+ ['Back up and charge','Back up any music on the player’s internal storage, charge the Nano, and take out the microSD card. Keep your existing NANOART folder and PICKS.DAT if you already use custom art.',''],
+ ['Copy the Phosphor image','Build NANOV300.IMG in the section below. Connect the Nano to your PC in file-transfer mode and copy that one file to the top level of internal storage. It must be named NANOV300.IMG.','Echo Nano (internal storage)\n└─ NANOV300.IMG'],
+ ['Eject and restart','Safely eject, unplug and restart the Nano. Let the update finish before you touch it or disconnect power. A fresh card opens in Spool.',''],
+ ['Put the card back','Reinsert the artwork card, then pick a profile in Music Settings, then UI profile.','']
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<pre>${s[2]}</pre>`:''}</div></div>`).join('');
+
+const log=[['3.0.0 Nine','Adds Daytrip and Abyss, with their own settings and list screens. Tested on a real Echo Nano.'],['3.0.0 Seven','Seven profiles, Quick Controls, Pocket Guard, bookmarks and custom covers. Tested on a real player.']];
+document.getElementById('log').innerHTML=log.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join('');
+
+const qa=[
+ ['Which firmware version do I need?','Phosphor is built for the Echo Nano on firmware 3.0.0. It replaces the 3.0.0 image on the player.'],
+ ['Can I go back to stock?','Yes. Repeat the install steps with the untouched NANOV300.IMG from FiiO’s 3.0.0 download.'],
+ ['Why a patch instead of a download?','The firmware is built on FiiO’s own image, so we only share our changes. You download the original from FiiO and the patch adds Phosphor on top.'],
+ ['Will this brick my player?','Any custom firmware carries some risk. Never cut power mid-update. A player that cannot reach the updater may need service from FiiO.'],
+ ['Do I need a microSD card?','No, but without a prepared card your profile choice only lasts until the player restarts, and custom covers and bookmarks need the card.'],
+ ['Is this made by FiiO?','No. Phosphor is an independent fan project with no link to FiiO or Snowsky.'],
+ ['Is it free?','Yes, completely. There is nothing to buy and no account to make. If you pick up an Echo Nano through the links on this page, we may earn a small commission, which keeps the project going.']
+];
+document.getElementById('qa').innerHTML=qa.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+const wv=document.getElementById('wv');
+let g='';for(let x=0;x<=600;x+=30)g+=`<path d="M${x} 0v110" stroke="#4a4590" stroke-width="1"/>`;
+for(let y=0;y<=110;y+=22)g+=`<path d="M0 ${y}h600" stroke="#4a4590" stroke-width="1"/>`;
+wv.innerHTML=g+'<path id="wp" fill="none" stroke="#f4f2ff" stroke-width="2.5"/>';
+const wp=document.getElementById('wp');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=0;
+const draw=()=>{let d='';for(let x=0;x<=600;x+=6){const y=55+Math.sin(x/38+t)*30*Math.sin(x/170+t/3);d+=(x?'L':'M')+x+' '+y.toFixed(1)}wp.setAttribute('d',d);t+=.05;if(!still)requestAnimationFrame(draw)};
+draw();
+
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('sum').textContent);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy checksums',1600)});
+}
+</script>
+<script>
+{
+const STOCK="5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780",OUT="9ad039f80cf82bd0b1cc0b10dce51323c775e0e8c8e79f616ba3c7dba88b192e";
+const st=document.getElementById('pst'),sv=document.getElementById('save'),inp=document.getElementById('stock');
+const hex=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const say=t=>{st.textContent=t};
+inp.addEventListener('change',async()=>{
+ const f=inp.files[0];if(!f)return;
+ sv.setAttribute('aria-disabled','true');
+ try{
+  say('Checking '+f.name+' ...');
+  const buf=await f.arrayBuffer();
+  if(await hex(buf)!==STOCK){say('That is not the stock Echo Nano 3.0.0 image. Make sure you picked NANOV300.IMG from FiiO\'s 3.0.0 download, unmodified.');return}
+  say('Stock image verified. Fetching patch ...');
+  const r=await fetch(document.getElementById('dlbtn').getAttribute('href'));
+  if(!r.ok)throw new Error('patch not found');
+  const x=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const a=new Uint8Array(buf);
+  if(x.length!==a.length)throw new Error('patch size mismatch');
+  for(let i=0;i<a.length;i++)a[i]^=x[i];
+  say('Patched. Verifying ...');
+  if(await hex(a.buffer)!==OUT){say('The result failed its checksum, so it was not offered. Try downloading the stock image again.');return}
+  const url=URL.createObjectURL(new Blob([a],{type:'application/octet-stream'}));
+  sv.href=url;sv.setAttribute('download','NANOV300.IMG');sv.setAttribute('aria-disabled','false');
+  say('Ready. Phosphor image verified:\n'+OUT+'\nSave it, then copy it to the Nano.');
+ }catch(e){say('Something went wrong: '+e.message+'. Your file was not changed.')}
+});
+}
+</script>
+</body>
+
+</html>
