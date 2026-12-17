@@ -155,6 +155,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border:1px solid var(--line);background:var(--panel)}
 .pgrid article{padding:18px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);display:flex;flex-direction:column;gap:10px}
 .pgrid img{width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--dim);display:block}
+.preview-theme{padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.preview-theme span{display:block;margin-top:5px;font-size:18px}
+.preview-theme:hover img,.preview-theme:focus-visible img{border-color:var(--hot);box-shadow:var(--glow)}
 .pgrid h3 span{color:var(--mute);font-size:13px;margin-left:10px}
 .pgrid p{margin:0}
 .new{font-family:"Silkscreen",monospace;font-style:normal;font-size:12px;border:1px solid var(--hot);color:var(--hot);padding:1px 6px;margin-left:8px;vertical-align:middle}
@@ -204,17 +207,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="band">
  <div class="wrap">
   <div class="frame">
-   <div class="bar"><span class="px">SUBJECT A-03 // PHOSPHOR</span><span class="batt" aria-hidden="true"></span></div>
+   <div class="bar"><span class="px">PHOSPHOR // 3.0.0 MOTION</span><span class="batt" aria-hidden="true"></span></div>
    <div class="hero">
     <div class="cell">
-     <div class="oled"><img id="scr" src="img/iris-motion.gif" width="512" height="128" alt="Iris profile Home screen on the Echo Nano OLED"></div>
+     <div class="oled"><img id="scr" src="img/orbit-home.png" width="512" height="128" alt="Orbit profile Home screen on the Echo Nano OLED"></div>
      <div class="modes" role="group" aria-label="Screen">
       <button type="button" id="m-home" data-m="home" aria-pressed="true">Home</button>
       <button type="button" id="m-np" data-m="np" aria-pressed="false">Now playing</button>
+      <button type="button" id="m-settings" data-m="settings" aria-pressed="false">Settings</button>
+      <button type="button" id="m-cover" data-m="cover" aria-pressed="false">With artwork</button>
       <button type="button" id="m-pick" data-m="pick" aria-pressed="false">Profile picker</button>
      </div>
      <div class="tabs" id="tabs" role="group" aria-label="UI profile"></div>
-     <p class="cap" id="cap"></p>
+     <p class="cap" id="cap" aria-live="polite"></p>
     </div>
     <div class="intro">
      <h1>Nine new faces for the Echo Nano<span class="blink">_</span></h1>
@@ -236,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <div><span>Base firmware</span><span>3.0.0</span></div>
       <div><span>UI profiles</span><span>9</span></div>
       <div><span>Cover slots</span><span>120</span></div>
-      <div><span>Status</span><span>Runs on hardware</span></div>
+      <div><span>Status</span><span>Tested on Echo Nano</span></div>
       <div><span>Price</span><span>Free</span></div>
      </div>
      <div class="wave"><svg id="wv" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"></svg></div>
@@ -248,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <section class="band" id="profiles">
  <div class="wrap">
-  <div class="head"><h2>Nine interfaces, one wheel</h2><p>Switch in Music Settings, then UI profile. Your choice is saved to the card.</p></div>
+  <div class="head"><h2>Nine interfaces, one wheel</h2><p>Try a theme below. On your Nano, go to Music Settings → UI profile and press OK to save your choice.</p></div>
   <div class="pgrid" id="pgrid"></div>
  </div>
 </section>
@@ -264,9 +269,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <div class="wrap split">
   <div>
    <h2>Your art on a 32 × 32 screen</h2>
-   <p style="margin-top:16px">Pick a cover for any track or album right on the player. A helper script on your PC fits and dithers any photo into a 32 × 32 one-bit image, ready to drop into the NANOART folder on your card.</p>
+   <p style="margin-top:16px">Pick a cover for any track or album on the player. On a fresh card, unzip the <a href="patch/Phosphor-card.zip" download>starter folder</a> and put NANOART at the top level. Add 32 × 32 monochrome BMP files. Keep your existing PICKS.DAT when upgrading.</p>
    <p>The card holds 120 covers and bookmarks in total. Track choices beat album choices, and every profile keeps the full cover visible.</p>
-   <p>Daytrip and Abyss also restyle the settings menus: numbered tickets on the train line, a swimming fish and depth gauge under the sea.</p>
+   <p>Try the Settings preview above. Encore frames your choices with animated meters, Pounce puts them in a speech balloon and Abyss has a swimming fish cursor.</p>
   </div>
   <div class="shots">
    <figure><div class="oled"><img src="img/daytrip-settings.gif" width="512" height="128" alt="Daytrip settings menu with numbered tickets" loading="lazy"></div><figcaption>Daytrip settings</figcaption></figure>
@@ -308,20 +313,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
    <div class="dl">
     <div>
      <h2>Build your firmware, free</h2>
-     <p style="margin-top:14px">Phosphor ships as a patch, not a full firmware file. You bring FiiO's official 3.0.0 image and this page turns it into Phosphor, right in your browser. Nothing is uploaded.</p>
+     <p style="margin-top:14px">Build Phosphor 3.0.0 Motion from FiiO’s original 3.0.0 image. Even if you already use Phosphor, start with the original file. Your browser does all the work locally.</p>
      <ol class="pl">
       <li>Download the official Echo Nano 3.0.0 firmware from <a href="https://www.fiio.com/newsinfo/1154991.html" target="_blank" rel="noopener">FiiO's update page</a> and unzip it.</li>
       <li><label for="stock">Choose its NANOV300.IMG file:</label><input type="file" id="stock" accept=".img,.IMG"></li>
       <li>Save the patched NANOV300.IMG and follow the install steps above.</li>
      </ol>
-     <pre id="pst">Waiting for the stock image.</pre>
-     <div class="cta" style="margin-top:16px"><a class="btn solid" id="save" href="#download" aria-disabled="true">Save NANOV300.IMG</a><a class="btn" id="dlbtn" href="patch/phosphor-3.0.0-nine.patch" download>Patch file only</a></div>
-     <p class="tiny" style="margin-top:12px">Prefer the command line? Run <code>python apply_patch.py NANOV300.IMG phosphor-3.0.0-nine.patch</code> with the patch file.</p>
+     <pre id="pst" role="status">Waiting for the stock image.</pre>
+     <div class="cta" style="margin-top:16px"><a class="btn solid" id="save" href="#download" aria-disabled="true">Save NANOV300.IMG</a><a class="btn" id="dlbtn" href="patch/phosphor-3.0.0-motion.patch" download>Patch file only</a></div>
+     <p class="tiny" style="margin-top:12px">Use the <a href="patch/apply_patch.py" download>Python patcher</a> from the command line. Run <code>python apply_patch.py NANOV300.IMG phosphor-3.0.0-motion.patch</code> with the patch file.</p>
     </div>
     <div>
      <h3>Checksums</h3>
      <pre id="sum">Stock 3.0.0  5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780
-Phosphor     9ad039f80cf82bd0b1cc0b10dce51323c775e0e8c8e79f616ba3c7dba88b192e</pre>
+Phosphor     48b10255abf02292308809c2313bf073f8f78740ba7ce0e2f566c497a50e68ed</pre>
      <button class="btn" id="cp" type="button" style="margin-top:12px">Copy checksums</button>
      <h3 style="margin-top:28px">Changelog</h3>
      <ul class="log" id="log" style="margin-top:12px"></ul>
@@ -435,7 +440,7 @@ Phosphor     9ad039f80cf82bd0b1cc0b10dce51323c775e0e8c8e79f616ba3c7dba88b192e</p
 const LINKS={
  amazon:"https://www.amazon.com/dp/B0H2P7JFX1",
  aliexpress:"https://www.aliexpress.com/w/wholesale-snowsky-echo-nano.html",
- download:"patch/phosphor-3.0.0-nine.patch",
+ download:"patch/phosphor-3.0.0-motion.patch",
  tip:"https://ko-fi.com/comparc",
  chu2:"https://www.aliexpress.com/w/wholesale-moondrop-chu-ii.html",
  chu3:"https://www.aliexpress.com/w/wholesale-moondrop-chu-iii.html",
@@ -456,23 +461,31 @@ const IEM=[
 document.getElementById("iemlist").innerHTML=IEM.map(i=>`<article><b>${i[2]}</b><h3>${i[1]}</h3><p>${i[3]}</p><a class="btn" rel="sponsored noopener" target="_blank" href="${LINKS[i[0]]}">See price</a></article>`).join("");
 document.getElementById("amz").href=LINKS.amazon;document.getElementById("ali").href=LINKS.aliexpress;document.getElementById("dlbtn").href=LINKS.download;
 const P=[
- ['spool','Spool','Tape reels','A cassette and moving tape head on Home. Now Playing puts the cover or cassette on the left.',0],
- ['index','Index','Numbered tabs','Five numbered Home tabs and a reversed title band. The footer counts down the time left.',0],
- ['desk','Desk','Classic windows','A striped title bar, small desktop icons and a bright window, with a status bar along the bottom.',0],
- ['prompt','Prompt','Command line','A dark screen with a directory path, menu position and blinking block cursor.',0],
- ['pop','Pop','Bubbles','A rounded label and sliding bubbles. The little face hops as you browse and bounces on Now Playing.',1],
+ ["orbit", "Orbit", "Ring planet", "Steer a rocket between five stops. A moon circles the planet while stars slip past the menu.", 1, "new"],
+ ["encore", "Encore", "Front row", "Sweep the spotlight across a jumping crowd. The speakers pulse and the timer counts down the song.", 1, "new"],
+ ["palms", "Palms", "Island sail", "Sail past a striped sunset. Gulls skim the waves and the sea glints under the sun.", 1, "new"],
+ ["belfry", "Belfry", "Bat castle", "Follow a flight of bats past a moonlit castle. A bat marks your place in Settings.", 1, "new"],
+ ["pounce", "Pounce", "Cat and yarn", "Roll a ball of yarn past five paw prints. A cat follows the ball and your settings appear in its speech balloon.", 1, "new"],
  ['foundry','Foundry','Boiler room','A numbered trolley rides a steel catwalk as you turn the wheel, and the valve keeps spinning.',1],
  ['iris','Iris','Retina scan','Each Home item gets a subject number. A close-up eye follows the wheel while a waveform scrolls below.',1],
- ['daytrip','Daytrip','Scenic rail','A steam train crosses the mountains. Turn the wheel to bring more coaches into view.',1,'new'],
- ['abyss','Abyss','Deep sea','A jellyfish drifts under a rippling surface. Turn the wheel to guide a fish between five markers.',1,'new']
+ ['daytrip','Daytrip','Scenic rail','A steam train crosses the mountains. Turn the wheel to bring more coaches into view.',1],
+ ['abyss','Abyss','Deep sea','A jellyfish drifts under a rippling surface. Turn the wheel to guide a fish between five markers.',1]
 ];
 const scr=document.getElementById('scr'),cap=document.getElementById('cap'),tabs=document.getElementById('tabs');
-let cur='iris',mode='home';
-const src=p=>mode==='home'&&p[4]?`img/${p[0]}-motion.gif`:mode==='np'&&p[4]?`img/${p[0]}-motion-playing.gif`:`img/${p[0]}-${mode}.png`;
+let cur='orbit',mode='home';
+const screenNames={home:'Home',np:'Now Playing',cover:'Now Playing with artwork',settings:'Settings',pick:'Profile picker'};
+const src=p=>{
+ const id=p[0], animate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const path='img/'+id+'-';
+ if(mode==='settings' && animate && !['foundry','iris'].includes(id)) return path+'settings.gif';
+ if(mode==='home' && animate) return path+'motion.gif';
+ if(mode==='np' && animate) return path+'motion-playing.gif';
+ return path+(mode==='np'?'playing':mode==='cover'?'np':mode)+'.png';
+};
 const show=()=>{
  const p=P.find(x=>x[0]===cur);
  scr.src=src(p);
- scr.alt=`${p[1]} profile, ${mode==='np'?'Now Playing':mode==='pick'?'profile picker':'Home'} screen`;
+ scr.alt=p[1]+', '+screenNames[mode]+' screen';
  cap.innerHTML=`<b>${p[1]}</b> ${p[3]}`;
  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur));
  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
@@ -482,8 +495,15 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b
 document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}});
 show();
 
-document.getElementById('pgrid').innerHTML=P.map((p,i)=>`<article><img src="img/${p[0]}-home.png" width="512" height="128" alt="${p[1]} Home screen" loading="lazy"><h3>${p[1]}<span>${i+1}/9 ${p[2]}</span>${p[5]?'<em class="new">New</em>':''}</h3><p>${p[3]}</p></article>`).join('');
+document.getElementById('pgrid').innerHTML=P.map((p,i)=>`<article><button class="preview-theme" type="button" data-preview="${p[0]}" aria-label="Preview ${p[1]} in the player"><img src="img/${p[0]}-home.png" width="512" height="128" alt="${p[1]} Home screen" loading="lazy"><span>Preview ${p[1]} ↑</span></button><h3>${p[1]}<span>${i+1}/9 ${p[2]}</span>${p[5]?'<em class="new">New</em>':''}</h3><p>${p[3]}</p></article>`).join('');
 
+document.getElementById('pgrid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-preview]');if(!b)return;
+ cur=b.dataset.preview;mode='home';show();
+ document.getElementById('t-'+cur).focus({preventScroll:true});
+ scr.closest('.cell').scrollIntoView({block:'start'});
+});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',show);
 const qc=[
  ['Replay 15 sec','Rewinds 15 seconds and keeps playing.'],
  ['Pocket Guard','Blocks accidental skips, pause and navigation, even while the screen sleeps. Hold OK to unlock.'],
@@ -504,12 +524,12 @@ document.getElementById('spec').innerHTML=spec.map(r=>`<tr><td>${r[0]}</td><td>$
 const steps=[
  ['Back up and charge','Back up any music on the player’s internal storage, charge the Nano, and take out the microSD card. Keep your existing NANOART folder and PICKS.DAT if you already use custom art.',''],
  ['Copy the Phosphor image','Build NANOV300.IMG in the section below. Connect the Nano to your PC in file-transfer mode and copy that one file to the top level of internal storage. It must be named NANOV300.IMG.','Echo Nano (internal storage)\n└─ NANOV300.IMG'],
- ['Eject and restart','Safely eject, unplug and restart the Nano. Let the update finish before you touch it or disconnect power. A fresh card opens in Spool.',''],
+ ['Eject and restart','Safely eject, unplug and restart the Nano. Let the update finish before you touch it or disconnect power. A fresh card opens in Orbit.',''],
  ['Put the card back','Reinsert the artwork card, then pick a profile in Music Settings, then UI profile.','']
 ];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<pre>${s[2]}</pre>`:''}</div></div>`).join('');
 
-const log=[['3.0.0 Nine','Adds Daytrip and Abyss, with their own settings and list screens. Tested on a real Echo Nano.'],['3.0.0 Seven','Seven profiles, Quick Controls, Pocket Guard, bookmarks and custom covers. Tested on a real player.']];
+const log=[['3.0.0 Motion','Orbit, Encore, Palms, Belfry and Pounce replace the first five profiles. All five ran on an Echo Nano. Saved profile slots carry over.'],['3.0.0 Nine','Adds Daytrip and Abyss, with their own settings and list screens. Tested on a real Echo Nano.'],['3.0.0 Seven','Seven profiles, Quick Controls, Pocket Guard, bookmarks and custom covers. Tested on a real player.']];
 document.getElementById('log').innerHTML=log.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join('');
 
 const qa=[
@@ -538,12 +558,17 @@ document.getElementById('cp').addEventListener('click',async e=>{try{await navig
 </script>
 <script>
 {
-const STOCK="5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780",OUT="9ad039f80cf82bd0b1cc0b10dce51323c775e0e8c8e79f616ba3c7dba88b192e";
+const STOCK="5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780",OUT="48b10255abf02292308809c2313bf073f8f78740ba7ce0e2f566c497a50e68ed";
 const st=document.getElementById('pst'),sv=document.getElementById('save'),inp=document.getElementById('stock');
 const hex=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const say=t=>{st.textContent=t};
 inp.addEventListener('change',async()=>{
- const f=inp.files[0];if(!f)return;
+ const f=inp.files[0];
+ if(sv.protocol==='blob:')URL.revokeObjectURL(sv.href);
+ sv.removeAttribute('href');sv.removeAttribute('download');
+ sv.setAttribute('aria-disabled','true');
+ if(!f){say('Waiting for the stock image.');return}
+ inp.disabled=true;
  sv.setAttribute('aria-disabled','true');
  try{
   say('Checking '+f.name+' ...');
@@ -561,7 +586,7 @@ inp.addEventListener('change',async()=>{
   const url=URL.createObjectURL(new Blob([a],{type:'application/octet-stream'}));
   sv.href=url;sv.setAttribute('download','NANOV300.IMG');sv.setAttribute('aria-disabled','false');
   say('Ready. Phosphor image verified:\n'+OUT+'\nSave it, then copy it to the Nano.');
- }catch(e){say('Something went wrong: '+e.message+'. Your file was not changed.')}
+ }catch(e){say('Something went wrong: '+e.message+'. Your file was not changed.')}finally{inp.disabled=false}
 });
 }
 </script>
