@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Phosphor patcher: turns FiiO's stock Echo Nano 3.0.0 NANOV300.IMG into the Phosphor build.
 
-Usage: python apply_patch.py <stock NANOV300.IMG> <phosphor-3.0.0-afterimage.patch> [output path]
+Usage: python apply_patch.py <stock NANOV300.IMG> <phosphor-3.0.0-overture.patch> [output path]
 """
 import gzip, hashlib, sys
 from pathlib import Path
 
 STOCK_SHA = "5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780"
-OUT_SHA = "87dcce2954b8ebc9d04115e092c031b1f3ddcc814c92ace0082ea4e1ce6fcc1e"
+OUT_SHA = "724fd75663d8879efdd89d1e2343765f77ff8d17092badce55e5c5fb6f05f517"
 
 def main():
     if len(sys.argv) < 3:
@@ -27,7 +27,7 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as dest:
         dest.write(out)
-    print("Done. Wrote", path, "- copy it to the top level of the Nano's internal storage.")
+    print("Verified Overture at", path, "- see the guide for the SD animation pack and card-out update.")
 
 if __name__ == "__main__":
     main()

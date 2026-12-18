@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phosphor Afterimage · Free Echo Nano custom firmware</title>
-<meta name="description" content="Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Fifteen animated UI profiles, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.">
+<title>Phosphor Overture · Free Echo Nano custom firmware</title>
+<meta name="description" content="Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Fifteen themes with matching startup animations, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.">
 <link rel="canonical" href="https://compabarnesx.github.io/phosphor/">
 <meta name="theme-color" content="#07060c">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Phosphor">
-<meta property="og:title" content="Phosphor Afterimage · Free firmware for the Echo Nano">
-<meta property="og:description" content="Fifteen animated interfaces, listening shortcuts and custom cover art for the Snowsky Echo Nano. Free, patched right in your browser.">
+<meta property="og:title" content="Phosphor Overture · Free firmware for the Echo Nano">
+<meta property="og:description" content="Fifteen themes with matching startup animations, listening shortcuts and custom cover art for the Snowsky Echo Nano. Free, patched right in your browser.">
 <meta property="og:url" content="https://compabarnesx.github.io/phosphor/">
-<meta property="og:image" content="https://compabarnesx.github.io/phosphor/og-afterimage.png">
+<meta property="og:image" content="https://compabarnesx.github.io/phosphor/og-overture.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Phosphor: three pixel-art Echo Nano screens glowing violet">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Phosphor Afterimage · Free firmware for the Echo Nano">
-<meta name="twitter:description" content="Fifteen animated interfaces, listening shortcuts and custom cover art for the Snowsky Echo Nano.">
-<meta name="twitter:image" content="https://compabarnesx.github.io/phosphor/og-afterimage.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phosphor","applicationCategory":"Firmware","operatingSystem":"Snowsky Echo Nano firmware 3.0.0","description":"Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Fifteen animated UI profiles, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.","url":"https://compabarnesx.github.io/phosphor/","image":"https://compabarnesx.github.io/phosphor/og-afterimage.png","softwareVersion":"3.0.0 Afterimage","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<meta name="claude:search" content="A website for Phosphor, an unofficial custom firmware for the FiiO Snowsky Echo Nano MP3 player that adds fifteen animated interface profiles. Visitors preview each profile on a simulated OLED screen, read about listening shortcuts and cover art, browse budget earphone picks, leave a tip, build the firmware in the browser by patching the official image, and find where to buy the player. Styled like a glowing violet CRT terminal dossier with pixel fonts and scanlines.">
+<meta name="twitter:title" content="Phosphor Overture · Free firmware for the Echo Nano">
+<meta name="twitter:description" content="Fifteen themes with matching startup animations, listening shortcuts and custom cover art for the Snowsky Echo Nano.">
+<meta name="twitter:image" content="https://compabarnesx.github.io/phosphor/og-overture.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phosphor","applicationCategory":"Firmware","operatingSystem":"Snowsky Echo Nano firmware 3.0.0","description":"Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Fifteen themes with matching startup animations, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.","url":"https://compabarnesx.github.io/phosphor/","image":"https://compabarnesx.github.io/phosphor/og-overture.png","softwareVersion":"3.0.0 Overture","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<meta name="claude:search" content="A website for Phosphor, an unofficial custom firmware for the FiiO Snowsky Echo Nano MP3 player that adds fifteen themes with matching startup animations. Visitors preview each profile on a simulated OLED screen, read about listening shortcuts and cover art, browse budget earphone picks, leave a tip, build the firmware in the browser by patching the official image, and find where to buy the player. Styled like a glowing violet CRT terminal dossier with pixel fonts and scanlines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -151,7 +151,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .tabs button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:14px}
 .tabs button,.modes button{padding:5px 2px;line-height:1.25;font-size:12px}
-.tabs button:nth-child(-n+6):not([aria-pressed=true]){color:var(--hot);border-color:var(--line)}
+.modes #m-start{grid-column:1/-1;min-height:40px}.cardfiles{border-top:1px solid var(--dim);margin:24px 0;padding-top:20px}.cardfiles p{margin:10px 0 14px}.cardfiles a{max-width:100%}.cardfiles code,.step code{overflow-wrap:anywhere}
 .tabs button:hover,.modes button:hover{box-shadow:var(--glow)}
 .cell{container-type:inline-size}
 @container (max-width:450px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.modes button{font-size:11px}}
@@ -213,12 +213,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="band">
  <div class="wrap">
   <div class="frame">
-   <div class="bar"><span class="px">PHOSPHOR // AFTERIMAGE</span><span class="batt" aria-hidden="true"></span></div>
+   <div class="bar"><span class="px">PHOSPHOR // OVERTURE</span><span class="batt" aria-hidden="true"></span></div>
    <div class="hero">
     <div class="cell">
-     <div class="oled"><img id="scr" src="img/relay-home.png" width="512" height="128" alt="Relay profile Home screen on the Echo Nano OLED"></div>
+     <div class="oled"><img id="scr" src="img/iris-start.png" width="512" height="128" alt="Iris opening its eye at startup on the Echo Nano OLED"></div>
      <div class="modes" role="group" aria-label="Screen">
-      <button type="button" id="m-home" data-m="home" aria-pressed="true">Home</button>
+      <button type="button" id="m-start" data-m="start" aria-pressed="true">Startup</button>
+      <button type="button" id="m-home" data-m="home" aria-pressed="false">Home</button>
       <button type="button" id="m-np" data-m="np" aria-pressed="false">Now playing</button>
       <button type="button" id="m-settings" data-m="settings" aria-pressed="false">Settings</button>
       <button type="button" id="m-cover" data-m="cover" aria-pressed="false">With artwork</button>
@@ -229,8 +230,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
      <p class="cap" id="cap" aria-live="polite"></p>
     </div>
     <div class="intro">
-     <h1>15 faces for the Echo Nano<span class="blink">_</span></h1>
-     <p>Afterimage adds six new themes to Phosphor. Follow the train in Relay, steer through Redline or let Maw bite down on the menu. Try the screens here, then build the free update for your Snowsky Echo Nano.</p>
+     <h1>15 startups for your Echo Nano<span class="blink">_</span></h1>
+     <p>Watch Iris open its eye or follow the steam train in Daytrip. Overture gives every theme its own startup animation. Pick a theme below to see it play, then explore its menus.</p>
      <div class="cta"><a class="btn solid" href="#download">Get it free</a><a class="btn" href="#install">How to install</a></div>
      <p class="tiny">Free forever, no account needed. A fan project, not made by or affiliated with FiiO or Snowsky.</p>
     </div>
@@ -260,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <section class="band" id="profiles">
  <div class="wrap">
-  <div class="head"><h2>15 interfaces, one wheel</h2><p>The six Afterimage themes are in slots 10–15. Open Music Settings → UI profile on your Nano. Turn left from Orbit for Melt, or right from Abyss for Relay. Press OK to save.</p></div>
+  <div class="head"><h2>15 themes, 15 startups</h2><p>Every animation has run on an Echo Nano. Choose a scene to watch the emulator recording. On the player, turn the wheel to skip straight to Home.</p></div>
   <div class="pgrid" id="pgrid"></div>
  </div>
 </section>
@@ -276,7 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <div class="wrap split">
   <div>
    <h2>Your cover in 32 × 32 pixels</h2>
-   <p style="margin-top:16px">Pick a cover for any track or album on the player. On a fresh card, unzip the <a href="patch/Phosphor-card.zip" download>starter folder</a> and put NANOART at the top level. Add 32 × 32 monochrome BMP files. Keep your existing PICKS.DAT when upgrading.</p>
+   <p style="margin-top:16px">Choose a cover for a track or album on the player. Add 32 × 32 monochrome BMP files to NANOART on the microSD. The <a href="#cardfiles">card downloads</a> include a starter folder for new cards.</p>
    <p>The card holds 120 covers and bookmarks in total. Track choices beat album choices, and every profile keeps the full cover visible.</p>
    <p>A cover takes the place of the large animation on Now Playing. Hold OK to see your character again in Quick Controls. Your cover stays assigned.</p>
   </div>
@@ -307,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <section class="band" id="install">
  <div class="wrap">
-  <div class="head"><h2>Install in four steps</h2><p>Uses FiiO's own internal-storage update method for 3.0.0.</p></div>
+  <div class="head"><h2>Install in four steps</h2><p>Overture uses the Nano’s internal storage for firmware and a small file on your microSD for animations. <a href="#download">Get both files below.</a></p></div>
   <div class="steps" id="steps"></div>
   <div class="warn">Installing a custom build can leave the player unable to boot. Keep the stock image so you can go back, and never cut power during an update. You install this at your own risk.</div>
  </div>
@@ -320,20 +321,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
    <div class="dl">
     <div>
      <h2>Build your firmware, free</h2>
-     <p style="margin-top:14px">Build Phosphor 3.0.0 Afterimage from FiiO’s original 3.0.0 image. Even if you already use Phosphor, start with the original file. Your browser does all the work locally.</p>
+     <p style="margin-top:14px">Build Overture from FiiO’s original 3.0.0 image, even if you already use Phosphor. Your file stays in your browser.</p>
      <ol class="pl">
       <li>Download the official Echo Nano 3.0.0 firmware from <a href="https://www.fiio.com/newsinfo/1154991.html" target="_blank" rel="noopener">FiiO's update page</a> and unzip it.</li>
-      <li><label for="stock">Choose its NANOV300.IMG file:</label><input type="file" id="stock" accept=".img,.IMG"></li>
-      <li>Save the patched NANOV300.IMG and follow the install steps above.</li>
+      <li><label for="stock">Choose the original NANOV300.IMG</label><input type="file" id="stock" accept=".img,.IMG"></li>
+      <li>Save the verified image separately from the original, then get the card files below.</li>
      </ol>
      <pre id="pst" role="status">Waiting for the stock image.</pre>
-     <div class="cta" style="margin-top:16px"><a class="btn solid" id="save" href="#download" aria-disabled="true">Save NANOV300.IMG</a><a class="btn" id="dlbtn" href="patch/phosphor-3.0.0-afterimage.patch" download>Patch file only</a></div>
-     <p class="tiny" style="margin-top:12px">Use the <a href="patch/apply_patch.py" download>Python patcher</a> from the command line. Run <code>python apply_patch.py NANOV300.IMG phosphor-3.0.0-afterimage.patch</code> with the patch file.</p>
+     <div class="cta" style="margin-top:16px"><a class="btn solid" id="save" href="#download" aria-disabled="true">Save NANOV300.IMG</a><a class="btn" id="dlbtn" href="patch/phosphor-3.0.0-overture.patch" download>Patch file only</a></div>
+     <p class="tiny" style="margin-top:12px">For the command line, download the patch and <a href="patch/apply_patch.py" download>Python patcher</a>. Run <code>python apply_patch.py NANOV300.IMG phosphor-3.0.0-overture.patch</code>.</p>
+     <div class="cardfiles" id="cardfiles">
+      <h3>Get the startup animations</h3>
+      <p><strong>Already using Phosphor?</strong> Add only STARTUP.BIN to NANOART on the card. Keep PICKS.DAT for your saved theme, covers and bookmarks.</p>
+      <a class="btn solid" id="pack" href="patch/STARTUP.BIN" download="STARTUP.BIN">Get STARTUP.BIN · 427 KiB</a>
+      <p><strong>Starting with a fresh card?</strong> Unzip the starter and copy its NANOART folder to the top level of the microSD. It includes the animations, a blank settings file and two sample covers.</p>
+      <a class="btn" id="starter" href="patch/Phosphor-Overture-card.zip" download>Get the starter ZIP</a>
+     </div>
     </div>
     <div>
      <h3>Checksums</h3>
      <pre id="sum">Stock 3.0.0  5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780
-Phosphor     87dcce2954b8ebc9d04115e092c031b1f3ddcc814c92ace0082ea4e1ce6fcc1e</pre>
+Overture     724fd75663d8879efdd89d1e2343765f77ff8d17092badce55e5c5fb6f05f517
+STARTUP.BIN  0f14492407c9fbe7cd03e03983082bc2ebc62c717f960785a6e29efb2e88260f</pre>
      <button class="btn" id="cp" type="button" style="margin-top:12px">Copy checksums</button>
      <h3 style="margin-top:28px">Changelog</h3>
      <ul class="log" id="log" style="margin-top:12px"></ul>
@@ -447,7 +456,7 @@ Phosphor     87dcce2954b8ebc9d04115e092c031b1f3ddcc814c92ace0082ea4e1ce6fcc1e</p
 const LINKS={
  amazon:"https://www.amazon.com/dp/B0H2P7JFX1",
  aliexpress:"https://www.aliexpress.com/w/wholesale-snowsky-echo-nano.html",
- download:"patch/phosphor-3.0.0-afterimage.patch",
+ download:"patch/phosphor-3.0.0-overture.patch",
  tip:"https://ko-fi.com/comparc",
  chu2:"https://www.aliexpress.com/w/wholesale-moondrop-chu-ii.html",
  chu3:"https://www.aliexpress.com/w/wholesale-moondrop-chu-iii.html",
@@ -484,13 +493,15 @@ const P=[
  ['redline','Redline','Midnight run','Steer along a night highway. Racing stripes mark the selected setting above a checkered flag.',1,'new'],
  ['melt','Melt','Liquid skull','A skull watches drops fall into a pool. The ooze follows your wheel and marks the active row in Settings.',1,'new']
 ];
-const featured=P.slice(9).concat(P.slice(0,9));
+const featured=P;
 const scr=document.getElementById('scr'),cap=document.getElementById('cap'),tabs=document.getElementById('tabs');
-let cur='relay',mode='home';
-const screenNames={home:'Home',np:'Now Playing',cover:'Now Playing with artwork',settings:'Settings',pick:'Profile picker',tools:'Quick Controls'};
+let cur='iris',mode='start';
+const screenNames={start:'Startup',home:'Home',np:'Now Playing',cover:'Now Playing with artwork',settings:'Settings',pick:'Profile picker',tools:'Quick Controls'};
+const scenes=['Skim the rings of a rising planet.', 'Stage lights sweep across a jumping crowd.', 'Watch the sunrise reflect off the waves.', 'Bats cross the moon above the castle.', 'A kitten follows a bouncing ball of yarn.', 'The press strikes and sparks fly.', 'First Light opens the eye and slides into Home.', 'A steam train crosses a mountain viaduct.', 'A jellyfish rises through waving kelp.', 'A radio signal travels to the listener.', 'A door opens at the top of the stairs.', 'Two rows of teeth snap shut.', 'A moth unfolds its wings under the moon.', 'A coupe winds through the city at dusk.', 'A skull emerges from a pool of falling drops.'];
 const src=p=>{
  const id=p[0], animate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const path='img/'+id+'-';
+ if(mode==='start' && animate) return path+'start.gif';
  if(mode==='settings' && animate && !['foundry','iris'].includes(id)) return path+'settings.gif';
  if(mode==='home' && animate) return path+'motion.gif';
  if(mode==='np' && animate) return path+'motion-playing.gif';
@@ -500,7 +511,7 @@ const show=()=>{
  const p=P.find(x=>x[0]===cur);
  scr.src=src(p);
  scr.alt=p[1]+', '+screenNames[mode]+' screen';
- cap.innerHTML=`<b>${P.indexOf(p)+1}/${P.length} · ${p[1]}</b> ${p[3]}`;
+ cap.innerHTML=`<b>${P.indexOf(p)+1}/${P.length} · ${p[1]}</b> ${mode==='start'?scenes[P.indexOf(p)]:p[3]}`;
  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur));
  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
 };
@@ -509,11 +520,11 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b
 document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}});
 show();
 
-document.getElementById('pgrid').innerHTML=featured.map(p=>`<article><button class="preview-theme" type="button" data-preview="${p[0]}" aria-label="Preview ${p[1]} in the player"><img src="img/${p[0]}-home.png" width="512" height="128" alt="${p[1]} Home screen" loading="lazy"><span>Preview ${p[1]} ↑</span></button><h3>${p[1]}<span>${P.indexOf(p)+1}/${P.length} ${p[2]}</span>${p[5]?'<em class="new">New</em>':''}</h3><p>${p[3]}</p></article>`).join('');
+document.getElementById('pgrid').innerHTML=featured.map(p=>`<article><button class="preview-theme" type="button" data-preview="${p[0]}" aria-label="Preview ${p[1]} startup"><img src="img/${p[0]}-start.png" width="512" height="128" alt="${p[1]} startup" loading="lazy"><span>Preview ${p[1]} ↑</span></button><h3>${p[1]}<span>${P.indexOf(p)+1}/${P.length} ${p[2]}</span></h3><p>${p[3]}</p></article>`).join('');
 
 document.getElementById('pgrid').addEventListener('click',e=>{
  const b=e.target.closest('[data-preview]');if(!b)return;
- cur=b.dataset.preview;mode='home';show();
+ cur=b.dataset.preview;mode='start';show();
  document.getElementById('t-'+cur).focus({preventScroll:true});
  scr.closest('.cell').scrollIntoView({block:'start'});
 });
@@ -536,18 +547,19 @@ const spec=[
 document.getElementById('spec').innerHTML=spec.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 
 const steps=[
- ['Back up and charge','Back up any music on the player’s internal storage, charge the Nano, and take out the microSD card. Keep your existing NANOART folder and PICKS.DAT if you already use custom art.',''],
- ['Copy the Phosphor image','Build NANOV300.IMG in the section below. Connect the Nano to your PC in file-transfer mode and copy that one file to the top level of internal storage. It must be named NANOV300.IMG.','Echo Nano (internal storage)\n└─ NANOV300.IMG'],
- ['Eject and restart','Safely eject, unplug and restart the Nano. Let the update finish before you touch it or disconnect power. A fresh card opens in Orbit. Already using Phosphor? Keep your existing PICKS.DAT.',''],
- ['Put the card back','Reinsert the artwork card, then pick a profile in Music Settings, then UI profile.','']
+ ['Prepare the microSD','Charge the Nano and back up your files. Get the <a href="#cardfiles">card download</a> that fits your setup. On an existing card, add STARTUP.BIN to NANOART and leave PICKS.DAT in place. Safely eject and remove the card before updating.','microSD\n└─ NANOART\n   ├─ PICKS.DAT\n   └─ STARTUP.BIN'],
+ ['Copy the firmware','With the card out, connect the Nano in file transfer mode. Copy the verified Overture image from the <a href="#download">builder</a> to the top level of internal storage. Keep its exact filename.','Echo Nano (internal storage)\n└─ NANOV300.IMG'],
+ ['Eject and restart','Safely eject, unplug and restart the charged player. Leave it undisturbed until the update finishes. The first boot without the card goes straight to the normal menu.',''],
+ ['Save a theme and restart','Reinsert the card and open Music Settings → UI profile. Choose a theme and press OK. Look for SAVED ON CARD, then power off and on with the card inserted. Try Daytrip to see the train.','']
 ];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<pre>${s[2]}</pre>`:''}</div></div>`).join('');
 
-const log=[['3.0.0 Afterimage','Relay, Landing, Maw, Moth, Redline and Melt add six animated interfaces. All six have run on an Echo Nano. The original nine keep their slots, and your card keeps your covers and bookmarks.'],['3.0.0 Motion','Orbit, Encore, Palms, Belfry and Pounce replace the first five profiles. All five ran on an Echo Nano. Saved profile slots carry over.'],['3.0.0 Nine','Adds Daytrip and Abyss, with their own settings and list screens. Tested on a real Echo Nano.'],['3.0.0 Seven','Seven profiles, Quick Controls, Pocket Guard, bookmarks and custom covers. Tested on a real player.']];
+const log=[['3.0.0 Overture','All 15 themes now play a matching startup on a full restart. Iris has First Light built in. Add STARTUP.BIN to your card for the other 14. Tested on Echo Nano hardware 1.0.0.'],['3.0.0 Afterimage','Relay, Landing, Maw, Moth, Redline and Melt add six animated interfaces. All six have run on an Echo Nano. The original nine keep their slots, and your card keeps your covers and bookmarks.'],['3.0.0 Motion','Orbit, Encore, Palms, Belfry and Pounce replace the first five profiles. All five ran on an Echo Nano. Saved profile slots carry over.'],['3.0.0 Nine','Adds Daytrip and Abyss, with their own settings and list screens. Tested on a real Echo Nano.'],['3.0.0 Seven','Seven profiles, Quick Controls, Pocket Guard, bookmarks and custom covers. Tested on a real player.']];
 document.getElementById('log').innerHTML=log.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join('');
 
 const qa=[
- ['How do I find the six new themes?','Look for 15 slots under Music Settings → UI profile. The new themes start at Relay in slot 10. If you see nine slots, build Afterimage from the original FiiO 3.0.0 image. Keep your existing NANOART folder when upgrading.'],
+ ['How do I change the startup?','Choose Music Settings → UI profile, press OK and check for SAVED ON CARD. Power off and on with the microSD inserted. Returning to Home or waking the display skips the intro.'],
+ ['Why does only Iris play?','First Light is built in. The other 14 use the 427 KiB file at NANOART/STARTUP.BIN. Check its name and location and try the <a href="#cardfiles">animation download</a> again. Keep your existing PICKS.DAT.'],
  ['Which firmware version do I need?','Phosphor is built for the Echo Nano on firmware 3.0.0. It replaces the 3.0.0 image on the player.'],
  ['Can I go back to stock?','Yes. Repeat the install steps with the untouched NANOV300.IMG from FiiO’s 3.0.0 download.'],
  ['Why a patch instead of a download?','The firmware is built on FiiO’s own image, so we only share our changes. You download the original from FiiO and the patch adds Phosphor on top.'],
@@ -573,7 +585,7 @@ document.getElementById('cp').addEventListener('click',async e=>{try{await navig
 </script>
 <script>
 {
-const STOCK="5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780",OUT="87dcce2954b8ebc9d04115e092c031b1f3ddcc814c92ace0082ea4e1ce6fcc1e";
+const STOCK="5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780",OUT="724fd75663d8879efdd89d1e2343765f77ff8d17092badce55e5c5fb6f05f517";
 const st=document.getElementById('pst'),sv=document.getElementById('save'),inp=document.getElementById('stock');
 const hex=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const say=t=>{st.textContent=t};
@@ -600,7 +612,7 @@ inp.addEventListener('change',async()=>{
   if(await hex(a.buffer)!==OUT){say('The result failed its checksum, so it was not offered. Try downloading the stock image again.');return}
   const url=URL.createObjectURL(new Blob([a],{type:'application/octet-stream'}));
   sv.href=url;sv.setAttribute('download','NANOV300.IMG');sv.setAttribute('aria-disabled','false');
-  say('Ready. Phosphor image verified:\n'+OUT+'\nSave it, then copy it to the Nano.');
+  say('Overture verified. Save the image, then choose your card download below.');
  }catch(e){say('Something went wrong: '+e.message+'. Your file was not changed.')}finally{inp.disabled=false}
 });
 }
