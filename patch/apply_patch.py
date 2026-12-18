@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Phosphor patcher: turns FiiO's stock Echo Nano 3.0.0 NANOV300.IMG into the Phosphor build.
 
-Usage: python apply_patch.py <stock NANOV300.IMG> <phosphor-3.0.0-motion.patch> [output path]
+Usage: python apply_patch.py <stock NANOV300.IMG> <phosphor-3.0.0-afterimage.patch> [output path]
 """
 import gzip, hashlib, sys
 from pathlib import Path
 
 STOCK_SHA = "5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780"
-OUT_SHA = "48b10255abf02292308809c2313bf073f8f78740ba7ce0e2f566c497a50e68ed"
+OUT_SHA = "87dcce2954b8ebc9d04115e092c031b1f3ddcc814c92ace0082ea4e1ce6fcc1e"
 
 def main():
     if len(sys.argv) < 3:

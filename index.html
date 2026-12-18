@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phosphor: free Echo Nano custom firmware</title>
-<meta name="description" content="Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Nine animated UI profiles, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.">
+<title>Phosphor Afterimage · Free Echo Nano custom firmware</title>
+<meta name="description" content="Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Fifteen animated UI profiles, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.">
 <link rel="canonical" href="https://compabarnesx.github.io/phosphor/">
 <meta name="theme-color" content="#07060c">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Phosphor">
-<meta property="og:title" content="Phosphor: free custom firmware for the Echo Nano">
-<meta property="og:description" content="Nine animated interfaces, listening shortcuts and custom cover art for the Snowsky Echo Nano. Free, patched right in your browser.">
+<meta property="og:title" content="Phosphor Afterimage · Free firmware for the Echo Nano">
+<meta property="og:description" content="Fifteen animated interfaces, listening shortcuts and custom cover art for the Snowsky Echo Nano. Free, patched right in your browser.">
 <meta property="og:url" content="https://compabarnesx.github.io/phosphor/">
-<meta property="og:image" content="https://compabarnesx.github.io/phosphor/og.png">
+<meta property="og:image" content="https://compabarnesx.github.io/phosphor/og-afterimage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Phosphor: three pixel-art Echo Nano screens glowing violet">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Phosphor: free custom firmware for the Echo Nano">
-<meta name="twitter:description" content="Nine animated interfaces, listening shortcuts and custom cover art for the Snowsky Echo Nano.">
-<meta name="twitter:image" content="https://compabarnesx.github.io/phosphor/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phosphor","applicationCategory":"Firmware","operatingSystem":"Snowsky Echo Nano firmware 3.0.0","description":"Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Nine animated UI profiles, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.","url":"https://compabarnesx.github.io/phosphor/","image":"https://compabarnesx.github.io/phosphor/og.png","softwareVersion":"3.0.0 Nine","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<meta name="claude:search" content="A website for Phosphor, an unofficial custom firmware for the FiiO Snowsky Echo Nano MP3 player that adds nine animated interface profiles. Visitors preview each profile on a simulated OLED screen, read about listening shortcuts and cover art, browse budget earphone picks, leave a tip, build the firmware in the browser by patching the official image, and find where to buy the player. Styled like a glowing violet CRT terminal dossier with pixel fonts and scanlines.">
+<meta name="twitter:title" content="Phosphor Afterimage · Free firmware for the Echo Nano">
+<meta name="twitter:description" content="Fifteen animated interfaces, listening shortcuts and custom cover art for the Snowsky Echo Nano.">
+<meta name="twitter:image" content="https://compabarnesx.github.io/phosphor/og-afterimage.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phosphor","applicationCategory":"Firmware","operatingSystem":"Snowsky Echo Nano firmware 3.0.0","description":"Phosphor is a free custom firmware for the Snowsky Echo Nano (FiiO) on firmware 3.0.0. Fifteen animated UI profiles, Quick Controls, bookmarks, Pocket Guard and your own 32×32 cover art. Patch it in your browser.","url":"https://compabarnesx.github.io/phosphor/","image":"https://compabarnesx.github.io/phosphor/og-afterimage.png","softwareVersion":"3.0.0 Afterimage","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<meta name="claude:search" content="A website for Phosphor, an unofficial custom firmware for the FiiO Snowsky Echo Nano MP3 player that adds fifteen animated interface profiles. Visitors preview each profile on a simulated OLED screen, read about listening shortcuts and cover art, browse budget earphone picks, leave a tip, build the firmware in the browser by patching the official image, and find where to buy the player. Styled like a glowing violet CRT terminal dossier with pixel fonts and scanlines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -146,10 +146,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 .oled{background:#07060c;border:1px solid var(--line);padding:clamp(8px,1.6vw,16px);box-shadow:0 0 24px rgba(127,120,240,.35),inset 0 0 18px rgba(0,0,0,.9)}
 .oled img{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:4/1}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
 .tabs button,.modes button{font:inherit;font-family:"Silkscreen",monospace;font-size:13px;min-height:44px;padding:0 12px;background:transparent;color:var(--mute);border:1px solid var(--dim);cursor:pointer}
 .tabs button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.modes{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:14px}
+.tabs button,.modes button{padding:5px 2px;line-height:1.25;font-size:12px}
+.tabs button:nth-child(-n+6):not([aria-pressed=true]){color:var(--hot);border-color:var(--line)}
+.tabs button:hover,.modes button:hover{box-shadow:var(--glow)}
+.cell{container-type:inline-size}
+@container (max-width:450px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.modes button{font-size:11px}}
+@container (max-width:300px){.tabs button,.modes button{font-size:10px}}
 .cap{margin:12px 0 0;color:var(--ink);min-height:3em}
 .cap b{font-family:"Silkscreen",monospace;font-weight:400;color:var(--hot);margin-right:6px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border:1px solid var(--line);background:var(--panel)}
@@ -207,23 +213,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="band">
  <div class="wrap">
   <div class="frame">
-   <div class="bar"><span class="px">PHOSPHOR // 3.0.0 MOTION</span><span class="batt" aria-hidden="true"></span></div>
+   <div class="bar"><span class="px">PHOSPHOR // AFTERIMAGE</span><span class="batt" aria-hidden="true"></span></div>
    <div class="hero">
     <div class="cell">
-     <div class="oled"><img id="scr" src="img/orbit-home.png" width="512" height="128" alt="Orbit profile Home screen on the Echo Nano OLED"></div>
+     <div class="oled"><img id="scr" src="img/relay-home.png" width="512" height="128" alt="Relay profile Home screen on the Echo Nano OLED"></div>
      <div class="modes" role="group" aria-label="Screen">
       <button type="button" id="m-home" data-m="home" aria-pressed="true">Home</button>
       <button type="button" id="m-np" data-m="np" aria-pressed="false">Now playing</button>
       <button type="button" id="m-settings" data-m="settings" aria-pressed="false">Settings</button>
       <button type="button" id="m-cover" data-m="cover" aria-pressed="false">With artwork</button>
       <button type="button" id="m-pick" data-m="pick" aria-pressed="false">Profile picker</button>
+      <button type="button" id="m-tools" data-m="tools" aria-pressed="false">Quick Controls</button>
      </div>
      <div class="tabs" id="tabs" role="group" aria-label="UI profile"></div>
      <p class="cap" id="cap" aria-live="polite"></p>
     </div>
     <div class="intro">
-     <h1>Nine new faces for the Echo Nano<span class="blink">_</span></h1>
-     <p>Phosphor is a custom firmware for the Snowsky Echo Nano on firmware 3.0.0. It swaps the stock menus for nine animated interfaces, adds listening shortcuts, and puts your own cover art on the tiny OLED.</p>
+     <h1>15 faces for the Echo Nano<span class="blink">_</span></h1>
+     <p>Afterimage adds six new themes to Phosphor. Follow the train in Relay, steer through Redline or let Maw bite down on the menu. Try the screens here, then build the free update for your Snowsky Echo Nano.</p>
      <div class="cta"><a class="btn solid" href="#download">Get it free</a><a class="btn" href="#install">How to install</a></div>
      <p class="tiny">Free forever, no account needed. A fan project, not made by or affiliated with FiiO or Snowsky.</p>
     </div>
@@ -239,7 +246,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
      <div class="kv">
       <div><span>Device</span><span>Snowsky Echo Nano</span></div>
       <div><span>Base firmware</span><span>3.0.0</span></div>
-      <div><span>UI profiles</span><span>9</span></div>
+      <div><span>UI profiles</span><span>15</span></div>
       <div><span>Cover slots</span><span>120</span></div>
       <div><span>Status</span><span>Tested on Echo Nano</span></div>
       <div><span>Price</span><span>Free</span></div>
@@ -253,7 +260,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <section class="band" id="profiles">
  <div class="wrap">
-  <div class="head"><h2>Nine interfaces, one wheel</h2><p>Try a theme below. On your Nano, go to Music Settings → UI profile and press OK to save your choice.</p></div>
+  <div class="head"><h2>15 interfaces, one wheel</h2><p>The six Afterimage themes are in slots 10–15. Open Music Settings → UI profile on your Nano. Turn left from Orbit for Melt, or right from Abyss for Relay. Press OK to save.</p></div>
   <div class="pgrid" id="pgrid"></div>
  </div>
 </section>
@@ -268,15 +275,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="band" id="covers">
  <div class="wrap split">
   <div>
-   <h2>Your art on a 32 × 32 screen</h2>
+   <h2>Your cover in 32 × 32 pixels</h2>
    <p style="margin-top:16px">Pick a cover for any track or album on the player. On a fresh card, unzip the <a href="patch/Phosphor-card.zip" download>starter folder</a> and put NANOART at the top level. Add 32 × 32 monochrome BMP files. Keep your existing PICKS.DAT when upgrading.</p>
    <p>The card holds 120 covers and bookmarks in total. Track choices beat album choices, and every profile keeps the full cover visible.</p>
-   <p>Try the Settings preview above. Encore frames your choices with animated meters, Pounce puts them in a speech balloon and Abyss has a swimming fish cursor.</p>
+   <p>A cover takes the place of the large animation on Now Playing. Hold OK to see your character again in Quick Controls. Your cover stays assigned.</p>
   </div>
   <div class="shots">
-   <figure><div class="oled"><img src="img/daytrip-settings.gif" width="512" height="128" alt="Daytrip settings menu with numbered tickets" loading="lazy"></div><figcaption>Daytrip settings</figcaption></figure>
-   <figure><div class="oled"><img src="img/abyss-settings.gif" width="512" height="128" alt="Abyss settings menu with a swimming fish cursor" loading="lazy"></div><figcaption>Abyss settings</figcaption></figure>
-   <figure><div class="oled"><img src="img/foundry-np.png" width="512" height="128" alt="Now Playing screen with a mountain cover image" loading="lazy"></div><figcaption>A custom album cover in Foundry</figcaption></figure>
+   <figure><div class="oled"><img src="img/landing-settings.png" width="512" height="128" alt="Landing settings with a figure on the stairwell" loading="lazy"></div><figcaption>Landing in Settings</figcaption></figure>
+   <figure><div class="oled"><img src="img/maw-tools.png" width="512" height="128" alt="Animated jaws beside the Main Menu shortcut" loading="lazy"></div><figcaption>Maw in Quick Controls</figcaption></figure>
+   <figure><div class="oled"><img src="img/relay-np.png" width="512" height="128" alt="Now Playing screen with a mountain cover image" loading="lazy"></div><figcaption>A custom album cover in Relay</figcaption></figure>
   </div>
  </div>
 </section>
@@ -313,20 +320,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
    <div class="dl">
     <div>
      <h2>Build your firmware, free</h2>
-     <p style="margin-top:14px">Build Phosphor 3.0.0 Motion from FiiO’s original 3.0.0 image. Even if you already use Phosphor, start with the original file. Your browser does all the work locally.</p>
+     <p style="margin-top:14px">Build Phosphor 3.0.0 Afterimage from FiiO’s original 3.0.0 image. Even if you already use Phosphor, start with the original file. Your browser does all the work locally.</p>
      <ol class="pl">
       <li>Download the official Echo Nano 3.0.0 firmware from <a href="https://www.fiio.com/newsinfo/1154991.html" target="_blank" rel="noopener">FiiO's update page</a> and unzip it.</li>
       <li><label for="stock">Choose its NANOV300.IMG file:</label><input type="file" id="stock" accept=".img,.IMG"></li>
       <li>Save the patched NANOV300.IMG and follow the install steps above.</li>
      </ol>
      <pre id="pst" role="status">Waiting for the stock image.</pre>
-     <div class="cta" style="margin-top:16px"><a class="btn solid" id="save" href="#download" aria-disabled="true">Save NANOV300.IMG</a><a class="btn" id="dlbtn" href="patch/phosphor-3.0.0-motion.patch" download>Patch file only</a></div>
-     <p class="tiny" style="margin-top:12px">Use the <a href="patch/apply_patch.py" download>Python patcher</a> from the command line. Run <code>python apply_patch.py NANOV300.IMG phosphor-3.0.0-motion.patch</code> with the patch file.</p>
+     <div class="cta" style="margin-top:16px"><a class="btn solid" id="save" href="#download" aria-disabled="true">Save NANOV300.IMG</a><a class="btn" id="dlbtn" href="patch/phosphor-3.0.0-afterimage.patch" download>Patch file only</a></div>
+     <p class="tiny" style="margin-top:12px">Use the <a href="patch/apply_patch.py" download>Python patcher</a> from the command line. Run <code>python apply_patch.py NANOV300.IMG phosphor-3.0.0-afterimage.patch</code> with the patch file.</p>
     </div>
     <div>
      <h3>Checksums</h3>
      <pre id="sum">Stock 3.0.0  5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780
-Phosphor     48b10255abf02292308809c2313bf073f8f78740ba7ce0e2f566c497a50e68ed</pre>
+Phosphor     87dcce2954b8ebc9d04115e092c031b1f3ddcc814c92ace0082ea4e1ce6fcc1e</pre>
      <button class="btn" id="cp" type="button" style="margin-top:12px">Copy checksums</button>
      <h3 style="margin-top:28px">Changelog</h3>
      <ul class="log" id="log" style="margin-top:12px"></ul>
@@ -440,7 +447,7 @@ Phosphor     48b10255abf02292308809c2313bf073f8f78740ba7ce0e2f566c497a50e68ed</p
 const LINKS={
  amazon:"https://www.amazon.com/dp/B0H2P7JFX1",
  aliexpress:"https://www.aliexpress.com/w/wholesale-snowsky-echo-nano.html",
- download:"patch/phosphor-3.0.0-motion.patch",
+ download:"patch/phosphor-3.0.0-afterimage.patch",
  tip:"https://ko-fi.com/comparc",
  chu2:"https://www.aliexpress.com/w/wholesale-moondrop-chu-ii.html",
  chu3:"https://www.aliexpress.com/w/wholesale-moondrop-chu-iii.html",
@@ -461,19 +468,26 @@ const IEM=[
 document.getElementById("iemlist").innerHTML=IEM.map(i=>`<article><b>${i[2]}</b><h3>${i[1]}</h3><p>${i[3]}</p><a class="btn" rel="sponsored noopener" target="_blank" href="${LINKS[i[0]]}">See price</a></article>`).join("");
 document.getElementById("amz").href=LINKS.amazon;document.getElementById("ali").href=LINKS.aliexpress;document.getElementById("dlbtn").href=LINKS.download;
 const P=[
- ["orbit", "Orbit", "Ring planet", "Steer a rocket between five stops. A moon circles the planet while stars slip past the menu.", 1, "new"],
- ["encore", "Encore", "Front row", "Sweep the spotlight across a jumping crowd. The speakers pulse and the timer counts down the song.", 1, "new"],
- ["palms", "Palms", "Island sail", "Sail past a striped sunset. Gulls skim the waves and the sea glints under the sun.", 1, "new"],
- ["belfry", "Belfry", "Bat castle", "Follow a flight of bats past a moonlit castle. A bat marks your place in Settings.", 1, "new"],
- ["pounce", "Pounce", "Cat and yarn", "Roll a ball of yarn past five paw prints. A cat follows the ball and your settings appear in its speech balloon.", 1, "new"],
+ ["orbit", "Orbit", "Ring planet", "Steer a rocket between five stops. A moon circles the planet while stars slip past the menu.", 1],
+ ["encore", "Encore", "Front row", "Sweep the spotlight across a jumping crowd. The speakers pulse and the timer counts down the song.", 1],
+ ["palms", "Palms", "Island sail", "Sail past a striped sunset. Gulls skim the waves and the sea glints under the sun.", 1],
+ ["belfry", "Belfry", "Bat castle", "Follow a flight of bats past a moonlit castle. A bat marks your place in Settings.", 1],
+ ["pounce", "Pounce", "Cat and yarn", "Roll a ball of yarn past five paw prints. A cat follows the ball and your settings appear in its speech balloon.", 1],
  ['foundry','Foundry','Boiler room','A numbered trolley rides a steel catwalk as you turn the wheel, and the valve keeps spinning.',1],
  ['iris','Iris','Retina scan','Each Home item gets a subject number. A close-up eye follows the wheel while a waveform scrolls below.',1],
  ['daytrip','Daytrip','Scenic rail','A steam train crosses the mountains. Turn the wheel to bring more coaches into view.',1],
- ['abyss','Abyss','Deep sea','A jellyfish drifts under a rippling surface. Turn the wheel to guide a fish between five markers.',1]
+ ['abyss','Abyss','Deep sea','A jellyfish drifts under a rippling surface. Turn the wheel to guide a fish between five markers.',1],
+ ['relay','Relay','Last broadcast','A listener in headphones watches the train pass under power lines. In Settings, look for the beacon on the radio tower.',1,'new'],
+ ['landing','Landing','Level below','Turn the wheel to move a fluorescent light across the stairs. Watch the doorway when you open Settings.',1,'new'],
+ ['maw','Maw','Hungry teeth','A mouth opens around the title. Turn the wheel and the teeth snap around the setting you choose.',1,'new'],
+ ['moth','Moth','Night garden','Guide a firefly above a garden. A moth folds its patterned wings beside your settings and your music.',1,'new'],
+ ['redline','Redline','Midnight run','Steer along a night highway. Racing stripes mark the selected setting above a checkered flag.',1,'new'],
+ ['melt','Melt','Liquid skull','A skull watches drops fall into a pool. The ooze follows your wheel and marks the active row in Settings.',1,'new']
 ];
+const featured=P.slice(9).concat(P.slice(0,9));
 const scr=document.getElementById('scr'),cap=document.getElementById('cap'),tabs=document.getElementById('tabs');
-let cur='orbit',mode='home';
-const screenNames={home:'Home',np:'Now Playing',cover:'Now Playing with artwork',settings:'Settings',pick:'Profile picker'};
+let cur='relay',mode='home';
+const screenNames={home:'Home',np:'Now Playing',cover:'Now Playing with artwork',settings:'Settings',pick:'Profile picker',tools:'Quick Controls'};
 const src=p=>{
  const id=p[0], animate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const path='img/'+id+'-';
@@ -486,16 +500,16 @@ const show=()=>{
  const p=P.find(x=>x[0]===cur);
  scr.src=src(p);
  scr.alt=p[1]+', '+screenNames[mode]+' screen';
- cap.innerHTML=`<b>${p[1]}</b> ${p[3]}`;
+ cap.innerHTML=`<b>${P.indexOf(p)+1}/${P.length} · ${p[1]}</b> ${p[3]}`;
  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur));
  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
 };
-tabs.innerHTML=P.map(p=>`<button type="button" id="t-${p[0]}" data-p="${p[0]}" aria-pressed="false">${p[1]}</button>`).join('');
+tabs.innerHTML=featured.map(p=>`<button type="button" id="t-${p[0]}" title="Slot ${P.indexOf(p)+1} of ${P.length}" data-p="${p[0]}" aria-pressed="false">${p[1]}</button>`).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.p;show()}});
 document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;show()}});
 show();
 
-document.getElementById('pgrid').innerHTML=P.map((p,i)=>`<article><button class="preview-theme" type="button" data-preview="${p[0]}" aria-label="Preview ${p[1]} in the player"><img src="img/${p[0]}-home.png" width="512" height="128" alt="${p[1]} Home screen" loading="lazy"><span>Preview ${p[1]} ↑</span></button><h3>${p[1]}<span>${i+1}/9 ${p[2]}</span>${p[5]?'<em class="new">New</em>':''}</h3><p>${p[3]}</p></article>`).join('');
+document.getElementById('pgrid').innerHTML=featured.map(p=>`<article><button class="preview-theme" type="button" data-preview="${p[0]}" aria-label="Preview ${p[1]} in the player"><img src="img/${p[0]}-home.png" width="512" height="128" alt="${p[1]} Home screen" loading="lazy"><span>Preview ${p[1]} ↑</span></button><h3>${p[1]}<span>${P.indexOf(p)+1}/${P.length} ${p[2]}</span>${p[5]?'<em class="new">New</em>':''}</h3><p>${p[3]}</p></article>`).join('');
 
 document.getElementById('pgrid').addEventListener('click',e=>{
  const b=e.target.closest('[data-preview]');if(!b)return;
@@ -524,15 +538,16 @@ document.getElementById('spec').innerHTML=spec.map(r=>`<tr><td>${r[0]}</td><td>$
 const steps=[
  ['Back up and charge','Back up any music on the player’s internal storage, charge the Nano, and take out the microSD card. Keep your existing NANOART folder and PICKS.DAT if you already use custom art.',''],
  ['Copy the Phosphor image','Build NANOV300.IMG in the section below. Connect the Nano to your PC in file-transfer mode and copy that one file to the top level of internal storage. It must be named NANOV300.IMG.','Echo Nano (internal storage)\n└─ NANOV300.IMG'],
- ['Eject and restart','Safely eject, unplug and restart the Nano. Let the update finish before you touch it or disconnect power. A fresh card opens in Orbit.',''],
+ ['Eject and restart','Safely eject, unplug and restart the Nano. Let the update finish before you touch it or disconnect power. A fresh card opens in Orbit. Already using Phosphor? Keep your existing PICKS.DAT.',''],
  ['Put the card back','Reinsert the artwork card, then pick a profile in Music Settings, then UI profile.','']
 ];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div class="t"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<pre>${s[2]}</pre>`:''}</div></div>`).join('');
 
-const log=[['3.0.0 Motion','Orbit, Encore, Palms, Belfry and Pounce replace the first five profiles. All five ran on an Echo Nano. Saved profile slots carry over.'],['3.0.0 Nine','Adds Daytrip and Abyss, with their own settings and list screens. Tested on a real Echo Nano.'],['3.0.0 Seven','Seven profiles, Quick Controls, Pocket Guard, bookmarks and custom covers. Tested on a real player.']];
+const log=[['3.0.0 Afterimage','Relay, Landing, Maw, Moth, Redline and Melt add six animated interfaces. All six have run on an Echo Nano. The original nine keep their slots, and your card keeps your covers and bookmarks.'],['3.0.0 Motion','Orbit, Encore, Palms, Belfry and Pounce replace the first five profiles. All five ran on an Echo Nano. Saved profile slots carry over.'],['3.0.0 Nine','Adds Daytrip and Abyss, with their own settings and list screens. Tested on a real Echo Nano.'],['3.0.0 Seven','Seven profiles, Quick Controls, Pocket Guard, bookmarks and custom covers. Tested on a real player.']];
 document.getElementById('log').innerHTML=log.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join('');
 
 const qa=[
+ ['How do I find the six new themes?','Look for 15 slots under Music Settings → UI profile. The new themes start at Relay in slot 10. If you see nine slots, build Afterimage from the original FiiO 3.0.0 image. Keep your existing NANOART folder when upgrading.'],
  ['Which firmware version do I need?','Phosphor is built for the Echo Nano on firmware 3.0.0. It replaces the 3.0.0 image on the player.'],
  ['Can I go back to stock?','Yes. Repeat the install steps with the untouched NANOV300.IMG from FiiO’s 3.0.0 download.'],
  ['Why a patch instead of a download?','The firmware is built on FiiO’s own image, so we only share our changes. You download the original from FiiO and the patch adds Phosphor on top.'],
@@ -558,7 +573,7 @@ document.getElementById('cp').addEventListener('click',async e=>{try{await navig
 </script>
 <script>
 {
-const STOCK="5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780",OUT="48b10255abf02292308809c2313bf073f8f78740ba7ce0e2f566c497a50e68ed";
+const STOCK="5970e2653fc098c6e85601f1a5701140fe9c23c2e58a2d022af749c86e342780",OUT="87dcce2954b8ebc9d04115e092c031b1f3ddcc814c92ace0082ea4e1ce6fcc1e";
 const st=document.getElementById('pst'),sv=document.getElementById('save'),inp=document.getElementById('stock');
 const hex=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const say=t=>{st.textContent=t};
